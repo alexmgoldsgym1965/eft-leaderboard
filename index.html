@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Motivator EFT Leaderboard</title>
+<style>
+  :root { --ink:#060608; --gold:#F5C518; --gold-dk:#B8920F; --red:#d64545; --green:#1f8a3b; --line:#e3e3e3; --muted:#888; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px; font-family:-apple-system, 'Helvetica Neue', Arial, sans-serif; color:var(--ink); background:transparent; }
+  .head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; padding-bottom:8px; border-bottom:3px solid var(--gold); }
+  h1 { margin:0; font-size:clamp(20px, 4vw, 30px); letter-spacing:.06em; text-transform:uppercase; font-weight:800; }
+  .thru { color:var(--muted); font-size:13px; }
+  .wrap { overflow-x:auto; margin-top:10px; -webkit-overflow-scrolling:touch; }
+  table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }
+  th, td { padding:6px 7px; text-align:center; border-bottom:1px solid var(--line); white-space:nowrap; }
+  thead th { font-size:11px; font-weight:700; border-bottom:2px solid var(--ink); }
+  th .dow { display:block; color:#999; font-weight:400; }
+  .club { text-align:left; font-weight:600; position:sticky; left:0; background:#fff; z-index:1; }
+  tr.grp td { color:var(--gold-dk); font-weight:800; text-transform:uppercase; letter-spacing:.06em; text-align:left; padding-top:14px; border-bottom:2px solid var(--gold); }
+  tr.tot td { font-weight:700; border-top:1px solid var(--ink); }
+  tr.pnw td { font-weight:800; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); font-size:14px; }
+  td.mtd { font-weight:800; font-size:15px; }
+  td.zero { background:var(--red); color:#fff; }
+  td.good { color:var(--green); font-weight:800; }
+  td.bad { color:var(--red); font-weight:800; }
+  .sep { border-left:2px solid #ddd; }
+  td.total { font-weight:700; }
+  .msg { padding:24px 0; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="head"><h1>Motivator EFT Leaderboard</h1><div class="thru" id="thru"></div></div>
+<div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div>
+<script>
+const ORDER = [["Kirkland","North"],["Woodinville","North"],["Hazel Dell","South"],["Camas","South"],["Vancouver Mall","South"],["Tigard","South"]];
+const bust = "?v=" + Date.now();
+Promise.all([fetch("data.json" + bust).then(r => r.json()), fetch("goals.json" + bust).then(r => r.json()).catch(() => [])])
+  .then(([joins, goals]) => render(joins, goals))
+  .catch(() => { document.getElementById("board").innerHTML = '<tbody><tr><td class="msg">Could not load the leaderboard.</td></tr></tbody>'; });
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+function render(joins, goals) {
+  if (!joins.length) { document.getElementById("board").innerHTML = '<tbody><tr><td class="msg">No joins yet.</td></tr></tbody>'; return; }
+  const last = joins.map(r => r.date).sort().pop();
+  const ym = last.slice(0, 7), lastDay = +last.slice(8, 10), y = +ym.slice(0, 4), m = +ym.slice(5, 7);
+  const monthEnd = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const ppS = lastDay > 15 ? 16 : 1, ppE = lastDay > 15 ? monthEnd : 15;
+  const days = []; for (let d = ppS; d <= ppE; d++) days.push(d);
+  const rows = joins.filter(r => r.date.slice(0, 7) === ym && +r.date.slice(8, 10) <= lastDay);
+  const gmap = {}; goals.filter(g => g.month === ym).forEach(g => gmap[g.club] = +g.goal);
+  const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  document.getElementById("thru").textContent = "Through " + fmt.format(new Date(Date.UTC(y, m - 1, lastDay)));
+
+  const agg = (name, kind, clubs) => {
+    const s = rows.filter(r => clubs.includes(r.club));
+    const mtd = s.reduce((a, r) => a + (+r.joins), 0);
+    const goal = clubs.reduce((a, c) => a + (gmap[c] || 0), 0);
+    const ann = s.reduce((a, r) => a + (+r.basic_annual || 0) + (+r.gold_annual || 0), 0);
+    const gp = s.reduce((a, r) => a + (+r.gold_plus || 0), 0);
+    const o = { name, kind, mtd, goal, pace: Math.round(mtd / lastDay * monthEnd),
+      goalPct: goal ? Math.round(mtd / goal * 100) : null, annPct: mtd ? Math.round(ann / mtd * 100) : null,
+      gpPct: mtd ? Math.round(gp / mtd * 100) : null, days: {}, total: 0 };
+    days.forEach(d => { if (d > lastDay) o.days[d] = null; else { const v = s.filter(r => +r.date.slice(8, 10) === d).reduce((a, r) => a + (+r.joins), 0); o.days[d] = v; o.total += v; } });
+    return o;
+  };
+
+  const table = document.getElementById("board"); table.replaceChildren();
+  const thead = table.appendChild(el("thead")), hr = thead.appendChild(el("tr"));
+  [["Club","club"],["MTD Joins","sep"],["Goal"],["% Goal"],["Pace"],["12mo %","sep"],["Gold Plus %"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
+  days.forEach(d => { const th = hr.appendChild(el("th")); th.appendChild(el("span", "dow", new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).slice(0, 2))); th.appendChild(document.createTextNode(d)); });
+  hr.appendChild(el("th", "sep", "Total"));
+  const tb = table.appendChild(el("tbody"));
+  const pct = v => v === null ? "" : v + "%";
+  const addRow = (o) => {
+    const tr = tb.appendChild(el("tr", o.kind === "total" ? "tot" : o.kind === "pnw" ? "pnw" : ""));
+    tr.appendChild(el("td", "club", o.name));
+    tr.appendChild(el("td", "mtd sep", o.mtd));
+    tr.appendChild(el("td", "", o.goal || ""));
+    tr.appendChild(el("td", "", pct(o.goalPct)));
+    tr.appendChild(el("td", o.goal ? (o.pace >= o.goal ? "good" : "bad") : "", o.pace));
+    tr.appendChild(el("td", "sep", pct(o.annPct)));
+    tr.appendChild(el("td", "", pct(o.gpPct)));
+    days.forEach(d => { const v = o.days[d]; tr.appendChild(v === null ? el("td") : el("td", v === 0 && o.kind === "club" ? "zero" : "", v)); });
+    tr.appendChild(el("td", "sep total", o.total));
+  };
+  ["North", "South"].forEach(region => {
+    const clubs = ORDER.filter(c => c[1] === region).map(c => c[0]);
+    const g = tb.appendChild(el("tr", "grp")); g.appendChild(el("td", "club", region)); const rest = g.appendChild(el("td")); rest.colSpan = days.length + 7;
+    clubs.map(c => agg(c, "club", [c])).sort((a, b) => b.mtd - a.mtd || b.total - a.total).forEach(addRow);
+    addRow(agg(region + " Totals", "total", clubs));
+  });
+  addRow(agg("PNW Total", "pnw", ORDER.map(c => c[0])));
+}
+</script>
+</body>
+</html>
