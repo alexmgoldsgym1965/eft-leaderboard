@@ -6,30 +6,29 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Motivator EFT Leaderboard</title>
 <style>
-  :root { --ink:#060608; --gold:#F5C518; --red:#d64545; --green:#1f8a3b; --line:#e3e3e3; }
+  :root { --bg:#0b0b0e; --panel:#141418; --ink:#f2f2f2; --muted:#9a9aa3; --gold:#F5C518; --red:#e05252; --line:#2a2a30; }
   * { box-sizing:border-box; }
-  body { margin:0; padding:16px; font-family:-apple-system, 'Helvetica Neue', Arial, sans-serif; color:var(--ink); background:#fff; }
-  .head { background:var(--ink); color:var(--gold); border-radius:10px; padding:16px 18px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; }
+  html, body { background:var(--bg); }
+  body { margin:0; padding:16px; font-family:-apple-system, 'Helvetica Neue', Arial, sans-serif; color:var(--ink); }
+  .head { background:#000; color:var(--gold); border:1px solid #222; border-radius:10px; padding:16px 18px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; }
   h1 { margin:0; font-size:clamp(20px, 4vw, 30px); letter-spacing:.06em; text-transform:uppercase; font-weight:800; }
-  .thru { color:#e9e2c8; font-size:13px; }
-  .wrap { overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:10px; -webkit-overflow-scrolling:touch; }
+  .thru { color:var(--muted); font-size:13px; }
+  .wrap { overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:10px; background:var(--panel); -webkit-overflow-scrolling:touch; }
   table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }
   th, td { padding:7px 8px; text-align:center; border-bottom:1px solid var(--line); white-space:nowrap; }
-  thead th { background:var(--ink); color:var(--gold); font-size:11px; font-weight:600; }
-  th .dow { display:block; color:#bdb393; font-weight:400; }
-  .club { text-align:left; font-weight:600; position:sticky; left:0; background:#fff; z-index:1; }
-  thead th.club { background:var(--ink); }
-  tr.grp td, tr.grp td.club { background:var(--gold); color:var(--ink); font-weight:800; text-transform:uppercase; letter-spacing:.04em; text-align:left; }
-  tr.tot td, tr.tot td.club { background:#f2f2f2; font-weight:700; }
-  tr.pnw td, tr.pnw td.club { background:var(--ink); color:var(--gold); font-weight:800; }
-  td.mtd { font-weight:800; font-size:16px; }
-  td.zero { background:var(--red); color:#fff; }
-  td.good { color:var(--green); font-weight:800; }
-  td.bad { color:var(--red); font-weight:800; }
-  tr.pnw td.good, tr.pnw td.bad { color:var(--gold); }
+  thead th { background:#000; color:var(--gold); font-size:11px; font-weight:600; }
+  th .dow { display:block; color:#8a8370; font-weight:400; }
+  .club { text-align:left; font-weight:600; position:sticky; left:0; background:var(--panel); z-index:1; }
+  thead th.club { background:#000; }
+  tr.grp td, tr.grp td.club { background:var(--gold); color:#060608; font-weight:800; text-transform:uppercase; letter-spacing:.04em; text-align:left; }
+  tr.tot td, tr.tot td.club { background:#1f1f25; font-weight:700; }
+  tr.pnw td, tr.pnw td.club { background:#000; color:var(--gold); font-weight:800; border-top:2px solid var(--gold); }
+  td.mtd { font-weight:800; font-size:16px; color:#fff; }
+  tr.pnw td.mtd { color:var(--gold); }
+  td.zero { background:var(--red); color:#fff; font-weight:700; }
   .sep { border-left:2px solid var(--line); }
   td.total { font-weight:700; }
-  .msg { padding:24px; color:#888; }
+  .msg { padding:24px; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -62,16 +61,17 @@ function render(joins, goals) {
     const goal = clubs.reduce((a, c) => a + (gmap[c] || 0), 0);
     const ann = s.reduce((a, r) => a + (+r.basic_annual || 0) + (+r.gold_annual || 0), 0);
     const gp = s.reduce((a, r) => a + (+r.gold_plus || 0), 0);
+    const mtm = s.reduce((a, r) => a + (+r.basic_mtm || 0) + (+r.gold_mtm || 0), 0);
     const o = { name, kind, mtd, goal, pace: Math.round(mtd / lastDay * monthEnd),
       goalPct: goal ? Math.round(mtd / goal * 100) : null, annPct: mtd ? Math.round(ann / mtd * 100) : null,
-      gpPct: mtd ? Math.round(gp / mtd * 100) : null, days: {}, total: 0 };
+      gpPct: mtd ? Math.round(gp / mtd * 100) : null, mtmPct: mtd ? Math.round(mtm / mtd * 100) : null, days: {}, total: 0 };
     days.forEach(d => { if (d > lastDay) o.days[d] = null; else { const v = s.filter(r => +r.date.slice(8, 10) === d).reduce((a, r) => a + (+r.joins), 0); o.days[d] = v; o.total += v; } });
     return o;
   };
 
   const table = document.getElementById("board"); table.replaceChildren();
   const thead = table.appendChild(el("thead")), hr = thead.appendChild(el("tr"));
-  [["Club","club"],["MTD Joins","sep"],["Goal"],["% Goal"],["Pace"],["12mo %","sep"],["Gold Plus %"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
+  [["Club","club"],["MTD Joins","sep"],["Goal"],["% Goal"],["12mo %","sep"],["MTM %"],["Gold Plus %"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
   days.forEach(d => { const th = hr.appendChild(el("th")); th.appendChild(el("span", "dow", new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).slice(0, 2))); th.appendChild(document.createTextNode(d)); });
   hr.appendChild(el("th", "sep", "Total"));
   const tb = table.appendChild(el("tbody"));
@@ -82,8 +82,8 @@ function render(joins, goals) {
     tr.appendChild(el("td", "mtd sep", o.mtd));
     tr.appendChild(el("td", "", o.goal || ""));
     tr.appendChild(el("td", "", pct(o.goalPct)));
-    tr.appendChild(el("td", o.goal ? (o.pace >= o.goal ? "good" : "bad") : "", o.pace));
     tr.appendChild(el("td", "sep", pct(o.annPct)));
+    tr.appendChild(el("td", "", pct(o.mtmPct)));
     tr.appendChild(el("td", "", pct(o.gpPct)));
     days.forEach(d => { const v = o.days[d]; tr.appendChild(v === null ? el("td") : el("td", v === 0 && o.kind === "club" ? "zero" : "", v)); });
     tr.appendChild(el("td", "sep total", o.total));
