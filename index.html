@@ -6,23 +6,24 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Motivator EFT Leaderboard</title>
 <style>
+  @font-face { font-family:"Inter"; src:url("fonts/Inter.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
   :root { --ink:#060608; --gold:#F5C518; --red:#d64545; --line:#e3e3e3; --muted:#888; }
   * { box-sizing:border-box; }
-  body { margin:0; padding:16px; font-family:-apple-system, 'Helvetica Neue', Arial, sans-serif; color:var(--ink); background:#fff; }
+  body { margin:0; padding:16px; font-family:"Inter", -apple-system, 'Helvetica Neue', Arial, sans-serif; color:var(--ink); background:#fff; }
   .head { background:var(--ink); color:var(--gold); border-radius:10px; padding:16px 18px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; }
-  h1 { margin:0; font-size:clamp(20px, 4vw, 30px); letter-spacing:.06em; text-transform:uppercase; font-weight:800; }
+  h1 { margin:0; font-size:clamp(22px, 4.2vw, 32px); letter-spacing:.05em; text-transform:uppercase; font-weight:400; }
   .thru { color:#e9e2c8; font-size:13px; }
   .wrap { overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:10px; -webkit-overflow-scrolling:touch; }
   table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }
   th, td { padding:7px 8px; text-align:center; border-bottom:1px solid var(--line); white-space:nowrap; }
-  thead th { background:var(--ink); color:var(--gold); font-size:11px; font-weight:600; }
+  thead th { background:var(--ink); color:var(--gold); font-size:12px; font-weight:500; }
   th .dow { display:block; color:#bdb393; font-weight:400; }
   .club { text-align:left; font-weight:600; position:sticky; left:0; background:#fff; z-index:1; }
   thead th.club { background:var(--ink); }
-  tr.grp td, tr.grp td.club { background:var(--gold); color:var(--ink); font-weight:800; text-transform:uppercase; letter-spacing:.04em; text-align:left; }
-  tr.tot td, tr.tot td.club { background:#f2f2f2; font-weight:700; }
-  tr.pnw td, tr.pnw td.club { background:var(--ink); color:var(--gold); font-weight:800; }
-  td.mtd { font-weight:800; font-size:16px; }
+  tr.grp td, tr.grp td.club { background:var(--gold); color:var(--ink); font-weight:600; text-transform:uppercase; letter-spacing:.04em; text-align:left; }
+  tr.tot td, tr.tot td.club { background:#f2f2f2; font-weight:600; }
+  tr.pnw td, tr.pnw td.club { background:var(--ink); color:var(--gold); font-weight:600; }
+  td.mtd { font-weight:600; font-size:16px; }
   td.zero { background:var(--red); color:#fff; }
   td.dim { color:#c4c4c4; }
   .sep { border-left:3px solid #d0d0d0; }
@@ -32,7 +33,7 @@
   td.total { font-weight:700; }
   .msg { padding:24px; color:var(--muted); }
   .tabs { display:flex; gap:8px; margin-top:12px; }
-  .tab { appearance:none; border:1px solid var(--ink); background:#fff; color:var(--ink); font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase; padding:8px 16px; border-radius:999px; cursor:pointer; }
+  .tab { appearance:none; border:1px solid var(--ink); background:#fff; color:var(--ink); font-weight:500; font-size:13px; letter-spacing:.06em; text-transform:uppercase; padding:8px 16px; border-radius:999px; cursor:pointer; }
   .tab.on { background:var(--ink); color:var(--gold); }
   .note { color:var(--muted); font-size:12px; margin-top:8px; }
   .podium { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:12px; }
