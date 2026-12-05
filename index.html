@@ -25,7 +25,10 @@
   td.mtd { font-weight:800; font-size:16px; }
   td.zero { background:var(--red); color:#fff; }
   td.dim { color:#c4c4c4; }
-  .sep { border-left:2px solid var(--line); }
+  .sep { border-left:3px solid #d0d0d0; }
+  thead th.sep { border-left:3px solid #3a3a3a; }
+  tr.super th { font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#bdb393; font-weight:700; padding:6px 8px 0; border-bottom:none; }
+  tr.super + tr th { padding-top:4px; }
   td.total { font-weight:700; }
   .msg { padding:24px; color:var(--muted); }
   .tabs { display:flex; gap:8px; margin-top:12px; }
@@ -163,9 +166,12 @@ function render(joins, goals) {
   };
 
   const table = document.getElementById("board"); table.replaceChildren();
-  const thead = table.appendChild(el("thead")), hr = thead.appendChild(el("tr"));
-  [["Club","club"],["MTD Joins","sep"],["Goal"],["% Goal"],["12mo %","sep"],["MTM %"],["Gold Plus %"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
-  days.forEach(d => { const th = hr.appendChild(el("th")); th.appendChild(el("span", "dow", new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).slice(0, 2))); th.appendChild(document.createTextNode(d)); });
+  const thead = table.appendChild(el("thead"));
+  const sup = thead.appendChild(el("tr", "super"));
+  [["", 1, "club"], ["Joins", 1, "sep"], ["Goal", 2, "sep"], ["Membership Type", 3, "sep"], ["Daily Joins", days.length, "sep"], ["", 1, "sep"]].forEach(([t, n, c]) => { const th = sup.appendChild(el("th", c, t)); th.colSpan = n; });
+  const hr = thead.appendChild(el("tr"));
+  [["Club","club"],["MTD Joins","sep"],["Goal","sep"],["% Goal"],["12mo %","sep"],["MTM %"],["Gold Plus %"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
+  days.forEach(d => { const th = hr.appendChild(el("th", d === days[0] ? "sep" : "")); th.appendChild(el("span", "dow", new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).slice(0, 2))); th.appendChild(document.createTextNode(d)); });
   hr.appendChild(el("th", "sep", "Total"));
   const tb = table.appendChild(el("tbody"));
   const pct = v => v === null ? "" : v + "%";
@@ -173,12 +179,12 @@ function render(joins, goals) {
     const tr = tb.appendChild(el("tr", o.kind === "total" ? "tot" : o.kind === "pnw" ? "pnw" : ""));
     tr.appendChild(el("td", "club", o.name));
     tr.appendChild(el("td", "mtd sep", o.mtd));
-    tr.appendChild(el("td", "", o.goal || ""));
+    tr.appendChild(el("td", "sep", o.goal || ""));
     tr.appendChild(el("td", "", pct(o.goalPct)));
     tr.appendChild(el("td", "sep", pct(o.annPct)));
     tr.appendChild(el("td", "", pct(o.mtmPct)));
     tr.appendChild(el("td", "", pct(o.gpPct)));
-    days.forEach(d => { const v = o.days[d]; tr.appendChild(v === null ? el("td") : el("td", v === 0 && o.kind === "club" ? "zero" : "", v)); });
+    days.forEach(d => { const v = o.days[d]; const first = d === days[0] ? "sep " : ""; tr.appendChild(v === null ? el("td", first.trim()) : el("td", first + (v === 0 && o.kind === "club" ? "zero" : ""), v)); });
     tr.appendChild(el("td", "sep total", o.total));
   };
   ["North", "South"].forEach(region => {
