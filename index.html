@@ -6,53 +6,37 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Motivator EFT Leaderboard</title>
 <style>
-  @font-face { font-family:"Bebas Neue"; src:url("fonts/BebasNeue-Regular.ttf") format("truetype"); font-display:swap; }
-  :root { --bg:#08080a; --panel:#121216; --panel2:#17171c; --ink:#f4f4f5; --muted:#9a9aa3; --gold:#F5C518; --gold2:#d9a90c; --red:#e05252; --line:#26262c;
-          --display:"Bebas Neue", Impact, "Arial Narrow", sans-serif; --body:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  :root { --ink:#060608; --gold:#F5C518; --red:#d64545; --line:#e3e3e3; --muted:#888; }
   * { box-sizing:border-box; }
-  html, body { background:radial-gradient(1200px 500px at 20% -10%, #1b1606 0%, var(--bg) 55%) fixed; }
-  body { margin:0; padding:18px; font-family:var(--body); color:var(--ink); min-height:100vh; }
-  .head { position:relative; overflow:hidden; background:linear-gradient(135deg, #000 0%, #121006 60%, #2a2208 100%); border:1px solid #2e2a18; border-top:3px solid var(--gold); border-radius:14px; padding:18px 22px 16px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:8px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
-  .head::after { content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle, rgba(245,197,24,.18), transparent 70%); pointer-events:none; }
-  .brand { display:flex; flex-direction:column; gap:2px; }
-  .kicker { font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:#bfa647; font-weight:600; }
-  h1 { margin:0; font-family:var(--display); font-weight:400; font-size:clamp(30px, 6vw, 52px); line-height:.95; letter-spacing:.04em; color:var(--gold); text-shadow:0 2px 18px rgba(245,197,24,.18); }
-  .thru { color:var(--muted); font-size:13px; letter-spacing:.04em; padding-bottom:4px; }
-  .tabs { display:flex; gap:8px; margin:14px 0 2px; }
-  .tab { appearance:none; border:1px solid #4a3f12; background:rgba(245,197,24,.04); color:var(--gold); font-family:var(--display); font-size:19px; letter-spacing:.08em; padding:7px 20px 5px; border-radius:999px; cursor:pointer; transition:all .15s ease; }
-  .tab:hover { border-color:var(--gold); }
-  .tab.on { background:linear-gradient(180deg, var(--gold), var(--gold2)); color:#0a0a0a; border-color:var(--gold); box-shadow:0 4px 16px rgba(245,197,24,.25); }
-  .wrap { overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:14px; background:var(--panel); box-shadow:0 10px 30px rgba(0,0,0,.35); -webkit-overflow-scrolling:touch; }
-  table { border-collapse:collapse; width:100%; font-size:13.5px; font-variant-numeric:tabular-nums; }
-  th, td { padding:9px 10px; text-align:center; border-bottom:1px solid var(--line); white-space:nowrap; }
-  thead th { background:#050506; color:#d8c27a; font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding-top:12px; padding-bottom:11px; border-bottom:1px solid #3a3216; }
-  th .dow { display:block; color:#6f6a58; font-weight:600; letter-spacing:.06em; margin-bottom:2px; }
-  .club { text-align:left; font-weight:600; position:sticky; left:0; background:var(--panel); z-index:1; }
-  thead th.club { background:#050506; }
-  tbody tr:not(.grp):not(.tot):not(.pnw):hover td { background:#1c1c22; }
-  .rank { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; margin-right:9px; border-radius:50%; font-size:11px; font-weight:800; background:#24242a; color:#cfcfd4; vertical-align:-1px; }
-  .rank.r1 { background:linear-gradient(180deg, var(--gold), var(--gold2)); color:#0a0a0a; }
-  tr.grp td, tr.grp td.club { background:var(--gold); color:#0a0a0a; font-family:var(--display); font-size:20px; font-weight:400; letter-spacing:.12em; text-align:left; padding:7px 12px 4px; border-bottom:none; }
-  tr.tot td, tr.tot td.club { background:var(--panel2); font-weight:700; color:#e7e7ea; border-top:1px solid #33333a; }
-  tr.pnw td, tr.pnw td.club { background:#000; color:var(--gold); font-weight:800; border-top:2px solid var(--gold); padding-top:12px; padding-bottom:12px; }
-  tr.pnw td.club { font-family:var(--display); font-size:20px; font-weight:400; letter-spacing:.1em; }
-  td.mtd { font-family:var(--display); font-size:24px; font-weight:400; color:#fff; letter-spacing:.02em; line-height:1; }
-  tr.tot td.mtd { color:#e7e7ea; }
-  tr.pnw td.mtd { color:var(--gold); font-size:26px; }
-  td.pctbar { position:relative; min-width:74px; }
-  td.pctbar .bar { position:absolute; left:10px; right:10px; bottom:5px; height:3px; border-radius:2px; background:#2a2a30; overflow:hidden; }
-  td.pctbar .bar i { display:block; height:100%; background:linear-gradient(90deg, var(--gold2), var(--gold)); }
-  td.zero { background:var(--red) !important; color:#fff; font-weight:800; border-radius:4px; box-shadow:inset 0 0 0 2px var(--panel); }
-  td.dim { color:#4d4d55; }
-  .sep { border-left:1px solid #33333a; }
+  body { margin:0; padding:16px; font-family:-apple-system, 'Helvetica Neue', Arial, sans-serif; color:var(--ink); background:#fff; }
+  .head { background:var(--ink); color:var(--gold); border-radius:10px; padding:16px 18px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; }
+  h1 { margin:0; font-size:clamp(20px, 4vw, 30px); letter-spacing:.06em; text-transform:uppercase; font-weight:800; }
+  .thru { color:#e9e2c8; font-size:13px; }
+  .wrap { overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:10px; -webkit-overflow-scrolling:touch; }
+  table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }
+  th, td { padding:7px 8px; text-align:center; border-bottom:1px solid var(--line); white-space:nowrap; }
+  thead th { background:var(--ink); color:var(--gold); font-size:11px; font-weight:600; }
+  th .dow { display:block; color:#bdb393; font-weight:400; }
+  .club { text-align:left; font-weight:600; position:sticky; left:0; background:#fff; z-index:1; }
+  thead th.club { background:var(--ink); }
+  tr.grp td, tr.grp td.club { background:var(--gold); color:var(--ink); font-weight:800; text-transform:uppercase; letter-spacing:.04em; text-align:left; }
+  tr.tot td, tr.tot td.club { background:#f2f2f2; font-weight:700; }
+  tr.pnw td, tr.pnw td.club { background:var(--ink); color:var(--gold); font-weight:800; }
+  td.mtd { font-weight:800; font-size:16px; }
+  td.zero { background:var(--red); color:#fff; }
+  td.dim { color:#c4c4c4; }
+  .sep { border-left:2px solid var(--line); }
   td.total { font-weight:700; }
-  .msg { padding:28px; color:var(--muted); }
+  .msg { padding:24px; color:var(--muted); }
+  .tabs { display:flex; gap:8px; margin-top:12px; }
+  .tab { appearance:none; border:1px solid var(--ink); background:#fff; color:var(--ink); font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase; padding:8px 16px; border-radius:999px; cursor:pointer; }
+  .tab.on { background:var(--ink); color:var(--gold); }
   .note { color:var(--muted); font-size:12px; margin-top:8px; }
   [hidden] { display:none !important; }
 </style>
 </head>
 <body>
-<div class="head"><div class="brand"><div class="kicker">Gold's Gym PNW</div><h1>Motivator EFT Leaderboard</h1></div><div class="thru" id="thru"></div></div>
+<div class="head"><h1>Motivator EFT Leaderboard</h1><div class="thru" id="thru"></div></div>
 <div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Gross</button></div>
 <div id="pane-joins"><div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
 <div id="pane-service" hidden><div class="wrap"><table id="service"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
@@ -139,15 +123,12 @@ function render(joins, goals) {
   hr.appendChild(el("th", "sep", "Total"));
   const tb = table.appendChild(el("tbody"));
   const pct = v => v === null ? "" : v + "%";
-  const addRow = (o, rank) => {
+  const addRow = (o) => {
     const tr = tb.appendChild(el("tr", o.kind === "total" ? "tot" : o.kind === "pnw" ? "pnw" : ""));
-    const nameTd = tr.appendChild(el("td", "club"));
-    if (rank) nameTd.appendChild(el("span", "rank" + (rank === 1 ? " r1" : ""), rank));
-    nameTd.appendChild(document.createTextNode(o.name));
+    tr.appendChild(el("td", "club", o.name));
     tr.appendChild(el("td", "mtd sep", o.mtd));
     tr.appendChild(el("td", "", o.goal || ""));
-    const pc = tr.appendChild(el("td", "pctbar", pct(o.goalPct)));
-    if (o.goalPct !== null) { const bar = pc.appendChild(el("span", "bar")); const fill = bar.appendChild(el("i")); fill.style.width = Math.min(100, o.goalPct) + "%"; }
+    tr.appendChild(el("td", "", pct(o.goalPct)));
     tr.appendChild(el("td", "sep", pct(o.annPct)));
     tr.appendChild(el("td", "", pct(o.mtmPct)));
     tr.appendChild(el("td", "", pct(o.gpPct)));
@@ -157,7 +138,7 @@ function render(joins, goals) {
   ["North", "South"].forEach(region => {
     const clubs = ORDER.filter(c => c[1] === region).map(c => c[0]);
     const g = tb.appendChild(el("tr", "grp")); g.appendChild(el("td", "club", region)); const rest = g.appendChild(el("td")); rest.colSpan = days.length + 7;
-    clubs.map(c => agg(c, "club", [c])).sort((a, b) => b.mtd - a.mtd || b.total - a.total).forEach((o, i) => addRow(o, i + 1));
+    clubs.map(c => agg(c, "club", [c])).sort((a, b) => b.mtd - a.mtd || b.total - a.total).forEach(o => addRow(o));
     addRow(agg(region + " Totals", "total", clubs));
   });
   addRow(agg("PNW Total", "pnw", ORDER.map(c => c[0])));
