@@ -1,13 +1,66 @@
 {
- "through": "2026-12-03",
- "source": "Gym KPIs 12.2026 workbook (MTD)",
+ "through": "2026-12-04",
+ "source": "ABC Income by Profit Center - Summary (MTD)",
+ "groups": [
+  [
+   "NMS",
+   [
+    "1st Months Dues",
+    "Last Months Dues",
+    "New PIF Memberships",
+    "Enrollment Fees",
+    "Enhancement Fee",
+    "Renewal PIF Memberships",
+    "Guest Fees",
+    "Club Fees"
+   ]
+  ],
+  [
+   "Retail",
+   [
+    "Food and Bars",
+    "Beverages",
+    "Pro Shop Clothing",
+    "Pro Shop Accessories",
+    "Tanning Accessories",
+    "Fuel Bar",
+    "Supplements"
+   ]
+  ],
+  [
+   "Service",
+   [
+    "1st Months Kids Club",
+    "Kids Club",
+    "Personal Training",
+    "Pilates",
+    "Rental Income",
+    "Hydro-Massage",
+    "Tanning",
+    "Locker Rental",
+    "Towel Rental"
+   ]
+  ]
+ ],
  "clubs": [
   {
    "club": "Kirkland",
-   "nms": 617.08,
-   "service": 0,
-   "retail": 174.4,
-   "service_detail": {
+   "detail": {
+    "1st Months Dues": 400,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 0,
+    "Enrollment Fees": 166.08,
+    "Enhancement Fee": 0,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 80,
+    "Club Fees": 0,
+    "Food and Bars": 15.07,
+    "Beverages": 213.93,
+    "Pro Shop Clothing": 0,
+    "Pro Shop Accessories": 0,
+    "Tanning Accessories": 0,
+    "Fuel Bar": 0,
+    "Supplements": 0,
     "1st Months Kids Club": 0,
     "Kids Club": 0,
     "Personal Training": 0,
@@ -16,18 +69,27 @@
     "Hydro-Massage": 0,
     "Tanning": 0,
     "Locker Rental": 0,
-    "Towel Rental": 0,
-    "Aquatics Group": 0,
-    "Aquatics Private": 0,
-    "Aquatics Pool Rental": 0
+    "Towel Rental": 0
    }
   },
   {
    "club": "Woodinville",
-   "nms": 1775.81,
-   "service": 31302.39,
-   "retail": 190.6,
-   "service_detail": {
+   "detail": {
+    "1st Months Dues": 239,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 1050,
+    "Enrollment Fees": 66.81,
+    "Enhancement Fee": 118,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 240,
+    "Club Fees": 250,
+    "Food and Bars": 15.1,
+    "Beverages": 227.75,
+    "Pro Shop Clothing": 0,
+    "Pro Shop Accessories": 0,
+    "Tanning Accessories": 0,
+    "Fuel Bar": 0,
+    "Supplements": 0,
     "1st Months Kids Club": 0,
     "Kids Club": 0,
     "Personal Training": 1080,
@@ -36,18 +98,27 @@
     "Hydro-Massage": 0,
     "Tanning": 0,
     "Locker Rental": 0,
-    "Towel Rental": 0,
-    "Aquatics Group": 2271.39,
-    "Aquatics Private": 0,
-    "Aquatics Pool Rental": 27951
+    "Towel Rental": 0
    }
   },
   {
    "club": "Hazel Dell",
-   "nms": 737.89,
-   "service": 45.0,
-   "retail": 530.86,
-   "service_detail": {
+   "detail": {
+    "1st Months Dues": 350,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 50,
+    "Enrollment Fees": 248.89,
+    "Enhancement Fee": 59,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 160,
+    "Club Fees": 0,
+    "Food and Bars": 92.75,
+    "Beverages": 383.49,
+    "Pro Shop Clothing": 58,
+    "Pro Shop Accessories": 68,
+    "Tanning Accessories": 4.99,
+    "Fuel Bar": 0,
+    "Supplements": 0,
     "1st Months Kids Club": 25,
     "Kids Club": 20,
     "Personal Training": 0,
@@ -56,18 +127,27 @@
     "Hydro-Massage": 0,
     "Tanning": 0,
     "Locker Rental": 0,
-    "Towel Rental": 0,
-    "Aquatics Group": 0,
-    "Aquatics Private": 0,
-    "Aquatics Pool Rental": 0
+    "Towel Rental": 0
    }
   },
   {
    "club": "Camas",
-   "nms": 722.8,
-   "service": 1433.82,
-   "retail": 138.2,
-   "service_detail": {
+   "detail": {
+    "1st Months Dues": 150,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 50,
+    "Enrollment Fees": 404.8,
+    "Enhancement Fee": 59,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 120,
+    "Club Fees": 0,
+    "Food and Bars": 42.66,
+    "Beverages": 118.57,
+    "Pro Shop Clothing": 0,
+    "Pro Shop Accessories": 0,
+    "Tanning Accessories": 4.99,
+    "Fuel Bar": 0,
+    "Supplements": 0,
     "1st Months Kids Club": 0,
     "Kids Club": 0,
     "Personal Training": 340,
@@ -76,18 +156,27 @@
     "Hydro-Massage": 0,
     "Tanning": 0,
     "Locker Rental": 0,
-    "Towel Rental": 0,
-    "Aquatics Group": 1093.82,
-    "Aquatics Private": 0,
-    "Aquatics Pool Rental": 0
+    "Towel Rental": 0
    }
   },
   {
    "club": "Vancouver Mall",
-   "nms": 157.81,
-   "service": 0,
-   "retail": 130.0,
-   "service_detail": {
+   "detail": {
+    "1st Months Dues": 75,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 0,
+    "Enrollment Fees": 62.81,
+    "Enhancement Fee": 0,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 40,
+    "Club Fees": 0,
+    "Food and Bars": 28.92,
+    "Beverages": 158.04,
+    "Pro Shop Clothing": 0,
+    "Pro Shop Accessories": 0,
+    "Tanning Accessories": 0,
+    "Fuel Bar": 0,
+    "Supplements": 0,
     "1st Months Kids Club": 0,
     "Kids Club": 0,
     "Personal Training": 0,
@@ -96,18 +185,27 @@
     "Hydro-Massage": 0,
     "Tanning": 0,
     "Locker Rental": 0,
-    "Towel Rental": 0,
-    "Aquatics Group": 0,
-    "Aquatics Private": 0,
-    "Aquatics Pool Rental": 0
+    "Towel Rental": 0
    }
   },
   {
    "club": "Tigard",
-   "nms": 426.81,
-   "service": 0,
-   "retail": 265.4,
-   "service_detail": {
+   "detail": {
+    "1st Months Dues": 100,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 50,
+    "Enrollment Fees": 83.08,
+    "Enhancement Fee": 59,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 180,
+    "Club Fees": 0,
+    "Food and Bars": 24.9,
+    "Beverages": 330.07,
+    "Pro Shop Clothing": 84,
+    "Pro Shop Accessories": 0,
+    "Tanning Accessories": 0,
+    "Fuel Bar": 0,
+    "Supplements": 0,
     "1st Months Kids Club": 0,
     "Kids Club": 0,
     "Personal Training": 0,
@@ -116,25 +214,8 @@
     "Hydro-Massage": 0,
     "Tanning": 0,
     "Locker Rental": 0,
-    "Towel Rental": 0,
-    "Aquatics Group": 0,
-    "Aquatics Private": 0,
-    "Aquatics Pool Rental": 0
+    "Towel Rental": 0
    }
   }
- ],
- "service_items": [
-  "1st Months Kids Club",
-  "Kids Club",
-  "Personal Training",
-  "Pilates",
-  "Rental Income",
-  "Hydro-Massage",
-  "Tanning",
-  "Locker Rental",
-  "Towel Rental",
-  "Aquatics Group",
-  "Aquatics Private",
-  "Aquatics Pool Rental"
  ]
 }

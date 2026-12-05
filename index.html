@@ -39,9 +39,9 @@
 </head>
 <body>
 <div class="head"><h1>Motivator EFT Leaderboard</h1><div class="thru" id="thru"></div></div>
-<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Service</button></div>
+<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Profit Centers</button></div>
 <div id="pane-joins"><div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
-<div id="pane-service" hidden><div class="wrap"><table id="service"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">Aquatics Group and Aquatics Private are entered by hand from the KPI workbook.</div></div>
+<div id="pane-service" hidden><div class="wrap"><table id="service"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
 <script>
 const ORDER = [["Kirkland","North"],["Woodinville","North"],["Hazel Dell","South"],["Camas","South"],["Vancouver Mall","South"],["Tigard","South"]];
 const bust = "?v=" + Date.now();
@@ -60,18 +60,13 @@ Promise.all([fetch("revenue.json" + bust).then(r => r.json()), fetch("goals.json
   .catch(() => { document.getElementById("service").innerHTML = '<tbody><tr><td class="msg">Could not load service income.</td></tr></tbody>'; });
 function renderService(rev) {
   const cols = ["Kirkland", "Woodinville", "Hazel Dell", "Camas", "Vancouver Mall", "Tigard"];
-  const GROUPS = [
-    ["Aquatics", ["Aquatics Group", "Aquatics Private", "Aquatics Pool Rental"]],
-    ["Training", ["Personal Training", "Pilates"]],
-    ["Kids Club", ["1st Months Kids Club", "Kids Club"]],
-    ["Amenities", ["Rental Income", "Hydro-Massage", "Tanning", "Locker Rental", "Towel Rental"]]
-  ];
-  const byClub = {}; rev.clubs.forEach(c => byClub[c.club] = c);
-  const val = (c, item) => +(((byClub[c] || {}).service_detail || {})[item]) || 0;
+  const GROUPS = rev.groups || [];
+  const byClub = {}; (rev.clubs || []).forEach(c => byClub[c.club] = c);
+  const val = (c, item) => +(((byClub[c] || {}).detail || {})[item]) || 0;
   const money = v => v ? "$" + Math.round(v).toLocaleString("en-US") : "$0";
   const table = document.getElementById("service"); table.replaceChildren();
   const hr = table.appendChild(el("thead")).appendChild(el("tr"));
-  hr.appendChild(el("th", "club", "Service Income"));
+  hr.appendChild(el("th", "club", "Profit Center"));
   cols.forEach(c => hr.appendChild(el("th", "", c)));
   hr.appendChild(el("th", "sep", "PNW Total"));
   const tb = table.appendChild(el("tbody"));
@@ -81,15 +76,13 @@ function renderService(rev) {
     let tot = 0;
     cols.forEach(c => { const v = fn(c); tot += v; tr.appendChild(el("td", v || cls ? "" : "dim", money(v))); });
     tr.appendChild(el("td", "sep total" + (tot || cls ? "" : " dim"), money(tot)));
-    return tot;
   };
-  const order = GROUPS.map(([g, items]) => [g, items, cols.reduce((a, c) => a + items.reduce((x, i) => x + val(c, i), 0), 0)]).sort((x, y) => y[2] - x[2]);
-  order.forEach(([g, items]) => {
+  GROUPS.forEach(([g, items]) => {
     const band = tb.appendChild(el("tr", "grp")); band.appendChild(el("td", "club", g)); const rest = band.appendChild(el("td")); rest.colSpan = cols.length + 1;
     items.filter(i => cols.some(c => val(c, i))).forEach(i => row(i, "", c => val(c, i)));
-    row(g + " Total", "tot", c => items.reduce((a, i) => a + val(c, i), 0));
+    row("Total " + g, "tot", c => items.reduce((a, i) => a + val(c, i), 0));
   });
-  row("Total Service Income", "pnw", c => +(byClub[c] || {}).service || 0);
+  row("Total Club Income", "pnw", c => GROUPS.reduce((a, [, items]) => a + items.reduce((x, i) => x + val(c, i), 0), 0));
 }
 
 Promise.all([fetch("data.json" + bust).then(r => r.json()), fetch("goals.json" + bust).then(r => r.json()).catch(() => [])])
