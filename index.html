@@ -32,25 +32,28 @@
   .tabs { display:flex; gap:8px; margin-top:12px; }
   .tab { appearance:none; border:1px solid var(--gold); background:transparent; color:var(--gold); font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase; padding:8px 16px; border-radius:999px; cursor:pointer; }
   .tab.on { background:var(--gold); color:#060608; }
+  td.dim { color:#55555d; }
   .note { color:var(--muted); font-size:12px; margin-top:8px; }
   [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <div class="head"><h1>Motivator EFT Leaderboard</h1><div class="thru" id="thru"></div></div>
-<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="gross">Gross Rev</button></div>
+<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="gross">Gross Rev</button><button class="tab" data-tab="service">Service</button></div>
 <div id="pane-joins"><div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
 <div id="pane-gross" hidden><div class="wrap"><table id="gross"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note" id="gross-note"></div></div>
+<div id="pane-service" hidden><div class="wrap"><table id="service"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
 <script>
 const ORDER = [["Kirkland","North"],["Woodinville","North"],["Hazel Dell","South"],["Camas","South"],["Vancouver Mall","South"],["Tigard","South"]];
 const bust = "?v=" + Date.now();
-let THRU = { joins: "", gross: "" };
+let THRU = { joins: "", gross: "", service: "" };
 function showTab(t) {
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   document.getElementById("pane-joins").hidden = t !== "joins";
   document.getElementById("pane-gross").hidden = t !== "gross";
+  document.getElementById("pane-service").hidden = t !== "service";
   document.getElementById("thru").textContent = THRU[t];
-  history.replaceState(null, "", t === "gross" ? "#gross" : "#joins");
+  history.replaceState(null, "", "#" + t);
 }
 document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
 const fmtDate = (iso) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
@@ -91,7 +94,32 @@ function renderGross(rev, goals) {
   });
   addRow(agg("PNW Total", "pnw", ORDER.map(c => c[0])));
   document.getElementById("gross-note").textContent = "Gross = NMS + Service + Retail.";
-  if (location.hash === "#gross") showTab("gross");
+  renderService(rev);
+  if (location.hash === "#gross" || location.hash === "#service") showTab(location.hash.slice(1));
+}
+function renderService(rev) {
+  THRU.service = THRU.gross;
+  const cols = ["Kirkland", "Woodinville", "Hazel Dell", "Camas", "Vancouver Mall", "Tigard"];
+  const byClub = {}; rev.clubs.forEach(c => byClub[c.club] = c);
+  const money = v => v ? "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "$0";
+  const table = document.getElementById("service"); table.replaceChildren();
+  const hr = table.appendChild(el("thead")).appendChild(el("tr"));
+  hr.appendChild(el("th", "club", "Service Income"));
+  cols.forEach(c => hr.appendChild(el("th", "", c)));
+  hr.appendChild(el("th", "sep", "PNW Total"));
+  const tb = table.appendChild(el("tbody"));
+  (rev.service_items || []).forEach(item => {
+    const tr = tb.appendChild(el("tr"));
+    tr.appendChild(el("td", "club", item));
+    let tot = 0;
+    cols.forEach(c => { const v = +((byClub[c] || {}).service_detail || {})[item] || 0; tot += v; tr.appendChild(el("td", v ? "" : "dim", money(v))); });
+    tr.appendChild(el("td", "sep total" + (tot ? "" : " dim"), money(tot)));
+  });
+  const tr = tb.appendChild(el("tr", "pnw"));
+  tr.appendChild(el("td", "club", "Total Service Income"));
+  let all = 0;
+  cols.forEach(c => { const v = +(byClub[c] || {}).service || 0; all += v; tr.appendChild(el("td", "", money(v))); });
+  tr.appendChild(el("td", "sep", money(all)));
 }
 Promise.all([fetch("data.json" + bust).then(r => r.json()), fetch("goals.json" + bust).then(r => r.json()).catch(() => [])])
   .then(([joins, goals]) => render(joins, goals))

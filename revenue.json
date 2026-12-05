@@ -6,37 +6,135 @@
    "club": "Kirkland",
    "nms": 617.08,
    "service": 0,
-   "retail": 174.4
+   "retail": 174.4,
+   "service_detail": {
+    "1st Months Kids Club": 0,
+    "Kids Club": 0,
+    "Personal Training": 0,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0,
+    "Aquatics Group": 0,
+    "Aquatics Private": 0,
+    "Aquatics Pool Rental": 0
+   }
   },
   {
    "club": "Woodinville",
    "nms": 1775.81,
    "service": 31302.39,
-   "retail": 190.6
+   "retail": 190.6,
+   "service_detail": {
+    "1st Months Kids Club": 0,
+    "Kids Club": 0,
+    "Personal Training": 1080,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0,
+    "Aquatics Group": 2271.39,
+    "Aquatics Private": 0,
+    "Aquatics Pool Rental": 27951
+   }
   },
   {
    "club": "Hazel Dell",
    "nms": 737.89,
    "service": 45.0,
-   "retail": 530.86
+   "retail": 530.86,
+   "service_detail": {
+    "1st Months Kids Club": 25,
+    "Kids Club": 20,
+    "Personal Training": 0,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0,
+    "Aquatics Group": 0,
+    "Aquatics Private": 0,
+    "Aquatics Pool Rental": 0
+   }
   },
   {
    "club": "Camas",
    "nms": 722.8,
    "service": 1433.82,
-   "retail": 138.2
+   "retail": 138.2,
+   "service_detail": {
+    "1st Months Kids Club": 0,
+    "Kids Club": 0,
+    "Personal Training": 340,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0,
+    "Aquatics Group": 1093.82,
+    "Aquatics Private": 0,
+    "Aquatics Pool Rental": 0
+   }
   },
   {
    "club": "Vancouver Mall",
    "nms": 157.81,
    "service": 0,
-   "retail": 130.0
+   "retail": 130.0,
+   "service_detail": {
+    "1st Months Kids Club": 0,
+    "Kids Club": 0,
+    "Personal Training": 0,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0,
+    "Aquatics Group": 0,
+    "Aquatics Private": 0,
+    "Aquatics Pool Rental": 0
+   }
   },
   {
    "club": "Tigard",
    "nms": 426.81,
    "service": 0,
-   "retail": 265.4
+   "retail": 265.4,
+   "service_detail": {
+    "1st Months Kids Club": 0,
+    "Kids Club": 0,
+    "Personal Training": 0,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0,
+    "Aquatics Group": 0,
+    "Aquatics Private": 0,
+    "Aquatics Pool Rental": 0
+   }
   }
+ ],
+ "service_items": [
+  "1st Months Kids Club",
+  "Kids Club",
+  "Personal Training",
+  "Pilates",
+  "Rental Income",
+  "Hydro-Massage",
+  "Tanning",
+  "Locker Rental",
+  "Towel Rental",
+  "Aquatics Group",
+  "Aquatics Private",
+  "Aquatics Pool Rental"
  ]
 }
