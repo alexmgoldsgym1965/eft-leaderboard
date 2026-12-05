@@ -39,18 +39,16 @@
 </head>
 <body>
 <div class="head"><h1>Motivator EFT Leaderboard</h1><div class="thru" id="thru"></div></div>
-<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="gross">Gross Rev</button><button class="tab" data-tab="service">Service</button></div>
+<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Service</button></div>
 <div id="pane-joins"><div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
-<div id="pane-gross" hidden><div class="wrap"><table id="gross"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note" id="gross-note"></div></div>
 <div id="pane-service" hidden><div class="wrap"><table id="service"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
 <script>
 const ORDER = [["Kirkland","North"],["Woodinville","North"],["Hazel Dell","South"],["Camas","South"],["Vancouver Mall","South"],["Tigard","South"]];
 const bust = "?v=" + Date.now();
-let THRU = { joins: "", gross: "", service: "" };
+let THRU = { joins: "", service: "" };
 function showTab(t) {
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   document.getElementById("pane-joins").hidden = t !== "joins";
-  document.getElementById("pane-gross").hidden = t !== "gross";
   document.getElementById("pane-service").hidden = t !== "service";
   document.getElementById("thru").textContent = THRU[t];
   history.replaceState(null, "", "#" + t);
@@ -58,47 +56,9 @@ function showTab(t) {
 document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
 const fmtDate = (iso) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
 Promise.all([fetch("revenue.json" + bust).then(r => r.json()), fetch("goals.json" + bust).then(r => r.json()).catch(() => [])])
-  .then(([rev, goals]) => renderGross(rev, goals))
-  .catch(() => { document.getElementById("gross").innerHTML = '<tbody><tr><td class="msg">Could not load gross revenue.</td></tr></tbody>'; });
-function renderGross(rev, goals) {
-  const ym = rev.through.slice(0, 7);
-  THRU.gross = "Through " + fmtDate(rev.through);
-  const gmap = {}; goals.filter(g => g.month === ym).forEach(g => gmap[g.club] = +g.gross_goal || 0);
-  const money = v => "$" + Math.round(v).toLocaleString("en-US");
-  const byClub = {}; rev.clubs.forEach(c => byClub[c.club] = c);
-  const agg = (name, kind, clubs) => {
-    const o = { name, kind, nms: 0, service: 0, retail: 0, goal: 0 };
-    clubs.forEach(c => { const r = byClub[c] || {}; o.nms += +r.nms || 0; o.service += +r.service || 0; o.retail += +r.retail || 0; o.goal += gmap[c] || 0; });
-    o.gross = o.nms + o.service + o.retail; o.pct = o.goal ? Math.round(o.gross / o.goal * 100) : null;
-    return o;
-  };
-  const table = document.getElementById("gross"); table.replaceChildren();
-  const hr = table.appendChild(el("thead")).appendChild(el("tr"));
-  [["Club","club"],["Gross MTD","sep"],["Goal"],["% Goal"],["NMS","sep"],["Service"],["Retail"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
-  const tb = table.appendChild(el("tbody"));
-  const addRow = o => {
-    const tr = tb.appendChild(el("tr", o.kind === "total" ? "tot" : o.kind === "pnw" ? "pnw" : ""));
-    tr.appendChild(el("td", "club", o.name));
-    tr.appendChild(el("td", "mtd sep", money(o.gross)));
-    tr.appendChild(el("td", "", o.goal ? money(o.goal) : ""));
-    tr.appendChild(el("td", "", o.pct === null ? "" : o.pct + "%"));
-    tr.appendChild(el("td", "sep", money(o.nms)));
-    tr.appendChild(el("td", "", money(o.service)));
-    tr.appendChild(el("td", "", money(o.retail)));
-  };
-  ["North", "South"].forEach(region => {
-    const clubs = ORDER.filter(c => c[1] === region).map(c => c[0]);
-    const g = tb.appendChild(el("tr", "grp")); g.appendChild(el("td", "club", region)); const rest = g.appendChild(el("td")); rest.colSpan = 6;
-    clubs.map(c => agg(c, "club", [c])).sort((a, b) => b.gross - a.gross).forEach(addRow);
-    addRow(agg(region + " Totals", "total", clubs));
-  });
-  addRow(agg("PNW Total", "pnw", ORDER.map(c => c[0])));
-  document.getElementById("gross-note").textContent = "Gross = NMS + Service + Retail.";
-  renderService(rev);
-  if (location.hash === "#gross" || location.hash === "#service") showTab(location.hash.slice(1));
-}
+  .then(([rev]) => { THRU.service = "Through " + fmtDate(rev.through); renderService(rev); if (location.hash === "#service") showTab("service"); })
+  .catch(() => { document.getElementById("service").innerHTML = '<tbody><tr><td class="msg">Could not load service income.</td></tr></tbody>'; });
 function renderService(rev) {
-  THRU.service = THRU.gross;
   const cols = ["Kirkland", "Woodinville", "Hazel Dell", "Camas", "Vancouver Mall", "Tigard"];
   const GROUPS = [
     ["Aquatics", ["Aquatics Group", "Aquatics Private", "Aquatics Pool Rental"]],
@@ -149,7 +109,7 @@ function render(joins, goals) {
   const gmap = {}; goals.filter(g => g.month === ym).forEach(g => gmap[g.club] = +g.goal);
   const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   THRU.joins = "Through " + fmt.format(new Date(Date.UTC(y, m - 1, lastDay)));
-  if (location.hash !== "#gross") document.getElementById("thru").textContent = THRU.joins;
+  if (location.hash !== "#service") document.getElementById("thru").textContent = THRU.joins;
 
   const agg = (name, kind, clubs) => {
     const s = rows.filter(r => clubs.includes(r.club));
