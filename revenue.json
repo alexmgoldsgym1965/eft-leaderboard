@@ -1,0 +1,42 @@
+{
+ "through": "2026-12-03",
+ "source": "Gym KPIs 12.2026 workbook (MTD)",
+ "clubs": [
+  {
+   "club": "Kirkland",
+   "nms": 617.08,
+   "service": 0,
+   "retail": 174.4
+  },
+  {
+   "club": "Woodinville",
+   "nms": 1775.81,
+   "service": 31302.39,
+   "retail": 190.6
+  },
+  {
+   "club": "Hazel Dell",
+   "nms": 737.89,
+   "service": 45.0,
+   "retail": 530.86
+  },
+  {
+   "club": "Camas",
+   "nms": 722.8,
+   "service": 1433.82,
+   "retail": 138.2
+  },
+  {
+   "club": "Vancouver Mall",
+   "nms": 157.81,
+   "service": 0,
+   "retail": 130.0
+  },
+  {
+   "club": "Tigard",
+   "nms": 426.81,
+   "service": 0,
+   "retail": 265.4
+  }
+ ]
+}

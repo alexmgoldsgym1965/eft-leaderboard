@@ -4,41 +4,47 @@
   "month": "2026-12",
   "pending_cancels": 57,
   "net_goal": 25,
-  "goal": 82
+  "goal": 82,
+  "gross_goal": 10850
  },
  {
   "club": "Woodinville",
   "month": "2026-12",
   "pending_cancels": 69,
   "net_goal": 33,
-  "goal": 102
+  "goal": 102,
+  "gross_goal": 33100
  },
  {
   "club": "Camas",
   "month": "2026-12",
   "pending_cancels": 40,
   "net_goal": 20,
-  "goal": 60
+  "goal": 60,
+  "gross_goal": 28350
  },
  {
   "club": "Vancouver Mall",
   "month": "2026-12",
   "pending_cancels": 35,
   "net_goal": 20,
-  "goal": 55
+  "goal": 55,
+  "gross_goal": 5650
  },
  {
   "club": "Hazel Dell",
   "month": "2026-12",
   "pending_cancels": 118,
   "net_goal": 42,
-  "goal": 160
+  "goal": 160,
+  "gross_goal": 15250
  },
  {
   "club": "Tigard",
   "month": "2026-12",
   "pending_cancels": 52,
   "net_goal": 20,
-  "goal": 72
+  "goal": 72,
+  "gross_goal": 11850
  }
 ]
