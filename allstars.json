@@ -7,7 +7,8 @@
    "joins": 6,
    "annual": 0,
    "mtm": 4,
-   "gold_plus": 2
+   "gold_plus": 2,
+   "yesterday": 0
   },
   {
    "name": "Gaby F.",
@@ -15,7 +16,8 @@
    "joins": 2,
    "annual": 0,
    "mtm": 1,
-   "gold_plus": 1
+   "gold_plus": 1,
+   "yesterday": 1
   },
   {
    "name": "Sydney P.",
@@ -23,7 +25,8 @@
    "joins": 2,
    "annual": 0,
    "mtm": 1,
-   "gold_plus": 1
+   "gold_plus": 1,
+   "yesterday": 2
   },
   {
    "name": "Tatum B.",
@@ -31,7 +34,8 @@
    "joins": 2,
    "annual": 1,
    "mtm": 1,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 2
   },
   {
    "name": "Melissa F.",
@@ -39,7 +43,8 @@
    "joins": 2,
    "annual": 0,
    "mtm": 2,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 0
   },
   {
    "name": "Tyler J.",
@@ -47,7 +52,8 @@
    "joins": 1,
    "annual": 0,
    "mtm": 0,
-   "gold_plus": 1
+   "gold_plus": 1,
+   "yesterday": 0
   },
   {
    "name": "Ashley H.",
@@ -55,7 +61,8 @@
    "joins": 1,
    "annual": 1,
    "mtm": 0,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 0
   },
   {
    "name": "Bryson H.",
@@ -63,7 +70,8 @@
    "joins": 1,
    "annual": 1,
    "mtm": 0,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 1
   },
   {
    "name": "Kaitlyn M.",
@@ -71,7 +79,8 @@
    "joins": 1,
    "annual": 1,
    "mtm": 0,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 1
   },
   {
    "name": "Richard C.",
@@ -79,7 +88,8 @@
    "joins": 1,
    "annual": 1,
    "mtm": 0,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 0
   },
   {
    "name": "Tanner P.",
@@ -87,7 +97,8 @@
    "joins": 1,
    "annual": 1,
    "mtm": 0,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 0
   },
   {
    "name": "Will C.",
@@ -95,7 +106,8 @@
    "joins": 1,
    "annual": 1,
    "mtm": 0,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 0
   },
   {
    "name": "Braeden S.",
@@ -103,7 +115,8 @@
    "joins": 1,
    "annual": 0,
    "mtm": 1,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 1
   },
   {
    "name": "Ethan H.",
@@ -111,7 +124,8 @@
    "joins": 1,
    "annual": 0,
    "mtm": 1,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 0
   },
   {
    "name": "Mari J.",
@@ -119,7 +133,8 @@
    "joins": 1,
    "annual": 0,
    "mtm": 1,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 0
   },
   {
    "name": "Shawna C.",
@@ -127,7 +142,8 @@
    "joins": 1,
    "annual": 0,
    "mtm": 1,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "yesterday": 0
   }
  ]
 }
