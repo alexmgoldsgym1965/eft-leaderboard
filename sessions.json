@@ -1,5 +1,5 @@
 {
- "through": "2026-12-06",
+ "through": "2026-12-07",
  "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
  "clubs": [
   {
@@ -12,11 +12,11 @@
   },
   {
    "club": "Woodinville",
-   "sessions": 35,
-   "yesterday": 0,
-   "completed": 32,
+   "sessions": 42,
+   "yesterday": 7,
+   "completed": 39,
    "late_cancel": 3,
-   "value": 2890.0
+   "value": 3450.0
   },
   {
    "club": "Hazel Dell",
@@ -55,29 +55,29 @@
   {
    "name": "Steve O.",
    "club": "Woodinville",
-   "sessions": 14,
-   "yesterday": 0,
-   "completed": 14,
+   "sessions": 17,
+   "yesterday": 3,
+   "completed": 17,
    "late_cancel": 0,
-   "value": 1075.0
-  },
-  {
-   "name": "Alana M.",
-   "club": "Woodinville",
-   "sessions": 11,
-   "yesterday": 0,
-   "completed": 11,
-   "late_cancel": 0,
-   "value": 985.0
+   "value": 1305.0
   },
   {
    "name": "Chloe M.",
    "club": "Woodinville",
-   "sessions": 10,
-   "yesterday": 0,
-   "completed": 7,
+   "sessions": 13,
+   "yesterday": 3,
+   "completed": 10,
    "late_cancel": 3,
-   "value": 830.0
+   "value": 1085.0
+  },
+  {
+   "name": "Alana M.",
+   "club": "Woodinville",
+   "sessions": 12,
+   "yesterday": 1,
+   "completed": 12,
+   "late_cancel": 0,
+   "value": 1060.0
   },
   {
    "name": "Shelly V.",
