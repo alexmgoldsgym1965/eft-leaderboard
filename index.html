@@ -63,21 +63,25 @@
 </head>
 <body>
 <div class="head"><h1>Motivator EFT Leaderboard</h1><div class="thru" id="thru"></div></div>
-<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Gross</button><button class="tab" data-tab="stars">All Stars</button></div>
+<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Gross</button><button class="tab" data-tab="stars">All Stars</button><button class="tab" data-tab="sessions">Sessions</button></div>
 <div id="pane-joins"><div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div>
 <h2 class="sec">Stars <span id="stars-day"></span></h2>
 <div class="wrap narrow"><table id="starlist" class="starlist"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
 <div id="pane-stars" hidden><div class="podium" id="podium"></div><div class="wrap"><table id="stars"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">Joins each team member personally sold this month, using the same rules as the Joins tab. Online web joins are not credited to anyone.</div></div>
+<div id="pane-sessions" hidden><div class="wrap"><table id="sessclubs"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div>
+<h2 class="sec">Trainers</h2>
+<div class="wrap"><table id="sesstrainers"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">PT sessions serviced this month: completed sessions plus late cancels that were charged. Value is the session price.</div></div>
 <div id="pane-service" hidden><div class="wrap"><table id="service"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
 <script>
 const ORDER = [["Kirkland","North"],["Woodinville","North"],["Hazel Dell","South"],["Camas","South"],["Vancouver Mall","South"],["Tigard","South"]];
 const bust = "?v=" + Date.now();
-let THRU = { joins: "", service: "", stars: "" };
+let THRU = { joins: "", service: "", stars: "", sessions: "" };
 function showTab(t) {
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   document.getElementById("pane-joins").hidden = t !== "joins";
   document.getElementById("pane-service").hidden = t !== "service";
   document.getElementById("pane-stars").hidden = t !== "stars";
+  document.getElementById("pane-sessions").hidden = t !== "sessions";
   document.getElementById("thru").textContent = THRU[t];
   history.replaceState(null, "", "#" + t);
 }
@@ -88,6 +92,55 @@ Promise.all([fetch("revenue.json" + bust).then(r => r.json()), fetch("goals.json
   .catch(() => { document.getElementById("service").innerHTML = '<tbody><tr><td class="msg">Could not load service income.</td></tr></tbody>'; });
 fetch("allstars.json" + bust).then(r => r.json()).then(renderStars)
   .catch(() => { document.getElementById("stars").innerHTML = '<tbody><tr><td class="msg">Could not load All Stars.</td></tr></tbody>'; });
+fetch("sessions.json" + bust).then(r => r.json()).then(renderSessions)
+  .catch(() => { document.getElementById("sessclubs").innerHTML = '<tbody><tr><td class="msg">Could not load sessions.</td></tr></tbody>'; document.getElementById("sesstrainers").replaceChildren(); });
+function renderSessions(d) {
+  THRU.sessions = "Through " + fmtDate(d.through);
+  const money = v => "$" + Math.round(v || 0).toLocaleString("en-US");
+  const byClub = {}; (d.clubs || []).forEach(c => byClub[c.club] = c);
+  const sum = (clubs, k) => clubs.reduce((a, c) => a + (+((byClub[c] || {})[k]) || 0), 0);
+  const ct = document.getElementById("sessclubs"); ct.replaceChildren();
+  const hr = ct.appendChild(el("thead")).appendChild(el("tr"));
+  [["Club","club"],["MTD Sessions","sep"],["Yesterday","sep"],["Completed","sep"],["Late Cancel"],["Value","sep"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
+  const tb = ct.appendChild(el("tbody"));
+  const addRow = (name, kind, clubs) => {
+    const tr = tb.appendChild(el("tr", kind === "total" ? "tot" : kind === "pnw" ? "pnw" : ""));
+    tr.appendChild(el("td", "club", name));
+    const n = sum(clubs, "sessions"), y = sum(clubs, "yesterday"), co = sum(clubs, "completed"), lc = sum(clubs, "late_cancel"), v = sum(clubs, "value");
+    const dim = (x) => (x || kind !== "club") ? "" : " dim";
+    tr.appendChild(el("td", "mtd sep" + dim(n), n));
+    tr.appendChild(el("td", "sep" + dim(y), y));
+    tr.appendChild(el("td", "sep" + dim(co), co));
+    tr.appendChild(el("td", dim(lc).trim(), lc));
+    tr.appendChild(el("td", "sep total" + dim(v), money(v)));
+  };
+  ["North", "South"].forEach(region => {
+    const clubs = ORDER.filter(c => c[1] === region).map(c => c[0]);
+    const g = tb.appendChild(el("tr", "grp")); g.appendChild(el("td", "club", region)); const rest = g.appendChild(el("td")); rest.colSpan = 5;
+    clubs.slice().sort((a, b) => sum([b], "sessions") - sum([a], "sessions")).forEach(c => addRow(c, "club", [c]));
+    addRow(region + " Totals", "total", clubs);
+  });
+  addRow("PNW Total", "pnw", ORDER.map(c => c[0]));
+  const people = (d.trainers || []).slice().sort((a, b) => b.sessions - a.sessions || b.value - a.value || a.name.localeCompare(b.name));
+  let rank = 0, prev = null; people.forEach((p, i) => { if (p.sessions !== prev) { rank = i + 1; prev = p.sessions; } p.rank = rank; });
+  const tt = document.getElementById("sesstrainers"); tt.replaceChildren();
+  const h2 = tt.appendChild(el("thead")).appendChild(el("tr"));
+  [["#"],["Trainer","club"],["Club"],["Sessions","sep"],["Yesterday"],["Completed","sep"],["Late Cancel"],["Value","sep"]].forEach(([t, c]) => h2.appendChild(el("th", c || "", t)));
+  const tb2 = tt.appendChild(el("tbody"));
+  if (!people.length) { const td = tb2.appendChild(el("tr")).appendChild(el("td", "msg", "No sessions serviced yet this month.")); td.colSpan = 8; }
+  people.forEach(p => {
+    const tr = tb2.appendChild(el("tr", p.rank <= 3 ? "top" : ""));
+    tr.appendChild(el("td", "", p.rank));
+    tr.appendChild(el("td", "club", p.name));
+    tr.appendChild(el("td", "", p.club));
+    tr.appendChild(el("td", "mtd sep", p.sessions));
+    tr.appendChild(el("td", p.yesterday ? "" : "dim", p.yesterday));
+    tr.appendChild(el("td", "sep", p.completed));
+    tr.appendChild(el("td", p.late_cancel ? "" : "dim", p.late_cancel));
+    tr.appendChild(el("td", "sep", money(p.value)));
+  });
+  if (location.hash === "#sessions") showTab("sessions");
+}
 function renderStarList(d) {
   const fmtDay = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
   const sd = document.getElementById("stars-day"); if (sd) sd.textContent = fmtDay.format(new Date(d.through + "T00:00:00Z"));
@@ -180,7 +233,7 @@ function render(joins, goals) {
   const gmap = {}; goals.filter(g => g.month === ym).forEach(g => gmap[g.club] = +g.goal);
   const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   THRU.joins = "Through " + fmt.format(new Date(Date.UTC(y, m - 1, lastDay)));
-  if (location.hash !== "#service" && location.hash !== "#stars") document.getElementById("thru").textContent = THRU.joins;
+  if (location.hash !== "#service" && location.hash !== "#stars" && location.hash !== "#sessions") document.getElementById("thru").textContent = THRU.joins;
 
   const agg = (name, kind, clubs) => {
     const s = rows.filter(r => clubs.includes(r.club));
