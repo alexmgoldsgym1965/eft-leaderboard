@@ -1,5 +1,5 @@
 {
- "through": "2026-12-07",
+ "through": "2026-12-08",
  "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
  "clubs": [
   {
@@ -8,15 +8,15 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0
+   "value": 0
   },
   {
    "club": "Woodinville",
-   "sessions": 42,
+   "sessions": 49,
    "yesterday": 7,
-   "completed": 39,
+   "completed": 46,
    "late_cancel": 3,
-   "value": 3450.0
+   "value": 4030.0
   },
   {
    "club": "Hazel Dell",
@@ -24,15 +24,15 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0
+   "value": 0
   },
   {
    "club": "Camas",
-   "sessions": 4,
-   "yesterday": 0,
-   "completed": 4,
+   "sessions": 6,
+   "yesterday": 2,
+   "completed": 6,
    "late_cancel": 0,
-   "value": 330.0
+   "value": 500
   },
   {
    "club": "Vancouver Mall",
@@ -40,7 +40,7 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0
+   "value": 0
   },
   {
    "club": "Tigard",
@@ -48,45 +48,45 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0
+   "value": 0
   }
  ],
  "trainers": [
   {
    "name": "Steve O.",
    "club": "Woodinville",
-   "sessions": 17,
+   "sessions": 20,
    "yesterday": 3,
-   "completed": 17,
+   "completed": 20,
    "late_cancel": 0,
-   "value": 1305.0
+   "value": 1545
   },
   {
    "name": "Chloe M.",
    "club": "Woodinville",
-   "sessions": 13,
-   "yesterday": 3,
-   "completed": 10,
+   "sessions": 17,
+   "yesterday": 4,
+   "completed": 14,
    "late_cancel": 3,
-   "value": 1085.0
+   "value": 1425.0
   },
   {
    "name": "Alana M.",
    "club": "Woodinville",
    "sessions": 12,
-   "yesterday": 1,
+   "yesterday": 0,
    "completed": 12,
    "late_cancel": 0,
-   "value": 1060.0
+   "value": 1060
   },
   {
    "name": "Shelly V.",
    "club": "Camas",
-   "sessions": 4,
-   "yesterday": 0,
-   "completed": 4,
+   "sessions": 6,
+   "yesterday": 2,
+   "completed": 6,
    "late_cancel": 0,
-   "value": 330.0
+   "value": 500
   }
  ]
 }
