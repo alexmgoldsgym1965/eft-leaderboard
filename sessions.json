@@ -1,5 +1,7 @@
 {
  "through": "2026-12-10",
+ "period_start": "2026-12-01",
+ "period_end": "2026-12-15",
  "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
  "clubs": [
   {
