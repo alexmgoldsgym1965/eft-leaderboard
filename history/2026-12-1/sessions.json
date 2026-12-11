@@ -1,0 +1,92 @@
+{
+ "through": "2026-12-10",
+ "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
+ "clubs": [
+  {
+   "club": "Kirkland",
+   "sessions": 0,
+   "yesterday": 0,
+   "completed": 0,
+   "late_cancel": 0,
+   "value": 0.0
+  },
+  {
+   "club": "Woodinville",
+   "sessions": 57,
+   "yesterday": 4,
+   "completed": 57,
+   "late_cancel": 0,
+   "value": 4660.0
+  },
+  {
+   "club": "Hazel Dell",
+   "sessions": 0,
+   "yesterday": 0,
+   "completed": 0,
+   "late_cancel": 0,
+   "value": 0.0
+  },
+  {
+   "club": "Camas",
+   "sessions": 10,
+   "yesterday": 2,
+   "completed": 10,
+   "late_cancel": 0,
+   "value": 815.0
+  },
+  {
+   "club": "Vancouver Mall",
+   "sessions": 0,
+   "yesterday": 0,
+   "completed": 0,
+   "late_cancel": 0,
+   "value": 0.0
+  },
+  {
+   "club": "Tigard",
+   "sessions": 0,
+   "yesterday": 0,
+   "completed": 0,
+   "late_cancel": 0,
+   "value": 0.0
+  }
+ ],
+ "trainers": [
+  {
+   "name": "Steve O.",
+   "club": "Woodinville",
+   "sessions": 27,
+   "yesterday": 3,
+   "completed": 27,
+   "late_cancel": 0,
+   "value": 2075.0
+  },
+  {
+   "name": "Chloe M.",
+   "club": "Woodinville",
+   "sessions": 16,
+   "yesterday": 1,
+   "completed": 16,
+   "late_cancel": 0,
+   "value": 1350.0
+  },
+  {
+   "name": "Alana M.",
+   "club": "Woodinville",
+   "sessions": 14,
+   "yesterday": 0,
+   "completed": 14,
+   "late_cancel": 0,
+   "value": 1235.0
+  },
+  {
+   "name": "Shelly V.",
+   "club": "Camas",
+   "sessions": 10,
+   "yesterday": 2,
+   "completed": 10,
+   "late_cancel": 0,
+   "value": 815.0
+  }
+ ]
+}

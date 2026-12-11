@@ -62,10 +62,16 @@
   .starcols > div { min-width:0; }
   @media (max-width:760px) { .starcols { grid-template-columns:1fr; } }
   [hidden] { display:none !important; }
+  .headr { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+  .pp { appearance:none; -webkit-appearance:none; background:#1c1c1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23F5C518'/%3E%3C/svg%3E") no-repeat right 9px center; color:#fff; border:1px solid #3a3a3f; border-radius:4px; font-family:inherit; font-size:12px; padding:5px 26px 5px 9px; cursor:pointer; }
+  .pp:focus { outline:1px solid var(--gold); }
+  .saved { margin-top:12px; padding:9px 12px; border-radius:6px; background:#fff8dc; border:1px solid var(--gold); font-size:12.5px; }
+  .saved a { color:var(--ink); font-weight:600; }
 </style>
 </head>
 <body>
-<div class="head"><h1>Motivator EFT Leaderboard</h1><div class="thru" id="thru"></div></div>
+<div class="head"><h1>Motivator EFT Leaderboard</h1><div class="headr"><select class="pp" id="pp" aria-label="Pay period" hidden></select><div class="thru" id="thru"></div></div></div>
+<div class="saved" id="saved" hidden></div>
 <div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Gross</button><button class="tab" data-tab="stars">All Stars</button><button class="tab" data-tab="sessions">Sessions</button></div>
 <div id="pane-joins"><div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div>
 <div class="starcols">
@@ -87,6 +93,25 @@
 <script>
 const ORDER = [["Kirkland","North"],["Woodinville","North"],["Hazel Dell","South"],["Camas","South"],["Vancouver Mall","South"],["Tigard","South"]];
 const bust = "?v=" + Date.now();
+const PERIOD = (new URLSearchParams(location.search).get("p") || "").replace(/[^0-9-]/g, "");
+const BASE = PERIOD ? "history/" + PERIOD + "/" : "";
+fetch("history/index.json" + bust).then(r => r.json()).then(list => {
+  // The newest entry is the pay period in progress (the daily run keeps it up to date); the rest are closed periods.
+  const closed = list.slice().sort((x, y) => y.id.localeCompare(x.id)).slice(1);
+  if (!closed.length) return;
+  const sel = document.getElementById("pp");
+  sel.appendChild(new Option("Current pay period", ""));
+  closed.forEach(e => sel.appendChild(new Option(e.label, e.id)));
+  const cur = closed.find(e => e.id === PERIOD);
+  sel.value = cur ? PERIOD : "";
+  sel.hidden = false;
+  sel.addEventListener("change", () => { location.href = (sel.value ? "?p=" + sel.value : location.pathname) + location.hash; });
+  if (cur) {
+    const b = document.getElementById("saved"); b.hidden = false;
+    b.textContent = "Saved pay period: " + cur.label + " (data through " + fmtDate(cur.through) + "). ";
+    const a = b.appendChild(el("a", "", "Back to current")); a.href = location.pathname + location.hash;
+  }
+}).catch(() => {});
 let THRU = { joins: "", service: "", stars: "", sessions: "" };
 function showTab(t) {
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
@@ -99,12 +124,12 @@ function showTab(t) {
 }
 document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
 const fmtDate = (iso) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
-Promise.all([fetch("revenue.json" + bust).then(r => r.json()), fetch("goals.json" + bust).then(r => r.json()).catch(() => [])])
+Promise.all([fetch(BASE + "revenue.json" + bust).then(r => r.json()), fetch("goals.json" + bust).then(r => r.json()).catch(() => [])])
   .then(([rev]) => { THRU.service = "Through " + fmtDate(rev.through); renderService(rev); if (location.hash === "#service") showTab("service"); })
   .catch(() => { document.getElementById("service").innerHTML = '<tbody><tr><td class="msg">Could not load service income.</td></tr></tbody>'; });
-fetch("allstars.json" + bust).then(r => r.json()).then(renderStars)
+fetch(BASE + "allstars.json" + bust).then(r => r.json()).then(renderStars)
   .catch(() => { document.getElementById("stars").innerHTML = '<tbody><tr><td class="msg">Could not load All Stars.</td></tr></tbody>'; });
-fetch("sessions.json" + bust).then(r => r.json()).then(renderSessions)
+fetch(BASE + "sessions.json" + bust).then(r => r.json()).then(renderSessions)
   .catch(() => { document.getElementById("sessclubs").innerHTML = '<tbody><tr><td class="msg">Could not load sessions.</td></tr></tbody>'; document.getElementById("sesstrainers").replaceChildren(); });
 function renderSessions(d) {
   THRU.sessions = "Through " + fmtDate(d.through);
@@ -243,7 +268,7 @@ function renderService(rev) {
   row("Total Club Income", "pnw", c => GROUPS.reduce((a, [, items]) => a + items.reduce((x, i) => x + val(c, i), 0), 0));
 }
 
-Promise.all([fetch("data.json" + bust).then(r => r.json()), fetch("goals.json" + bust).then(r => r.json()).catch(() => [])])
+Promise.all([fetch(BASE + "data.json" + bust).then(r => r.json()), fetch("goals.json" + bust).then(r => r.json()).catch(() => [])])
   .then(([joins, goals]) => render(joins, goals))
   .catch(() => { document.getElementById("board").innerHTML = '<tbody><tr><td class="msg">Could not load the leaderboard.</td></tr></tbody>'; });
 
