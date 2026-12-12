@@ -72,7 +72,7 @@
 <body>
 <div class="head"><h1>Motivator EFT Leaderboard</h1><div class="headr"><select class="pp" id="pp" aria-label="Pay period" hidden></select><div class="thru" id="thru"></div></div></div>
 <div class="saved" id="saved" hidden></div>
-<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Gross</button><button class="tab" data-tab="stars">All Stars</button><button class="tab" data-tab="sessions">Sessions</button><button class="tab" data-tab="eft">EFT (Test)</button></div>
+<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Gross</button><button class="tab" data-tab="stars">All Stars</button><button class="tab" data-tab="sessions">Sessions</button><button class="tab" data-tab="eft">EFT</button></div>
 <div id="pane-joins"><div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div>
 <div class="starcols">
 <div>
@@ -90,7 +90,7 @@
 <h2 class="sec">Trainers</h2>
 <div class="wrap"><table id="sesstrainers"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">PT sessions serviced this pay period (1st-15th or 16th-end of month): completed sessions plus late cancels that were charged. Value is the session price.</div></div>
 <div id="pane-service" hidden><div class="wrap"><table id="service"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
-<div id="pane-eft" hidden><div class="wrap narrow"><table id="eft"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">Test view. New monthly EFT = the monthly dues added by this month's new joins (same join rules as the Joins tab). Each rate is read from the end of the payment plan name, e.g. "Enroll MTM 70" = $70/month. Plans marked BW are treated as billed every two weeks and converted to monthly (x 26 / 12). Annual "No Dues Till Jan" joins count at their full rate even though billing starts in January. Paid-in-full plans and plans with no rate in the name are left out.</div></div>
+<div id="pane-eft" hidden><div class="wrap narrow"><table id="eft"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
 <script>
 const ORDER = [["Kirkland","North"],["Woodinville","North"],["Hazel Dell","South"],["Camas","South"],["Vancouver Mall","South"],["Tigard","South"]];
 const bust = "?v=" + Date.now();

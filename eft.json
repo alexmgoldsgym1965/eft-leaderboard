@@ -5,44 +5,39 @@
   {
    "club": "Kirkland",
    "joins": 28,
-   "eft": 1860.0,
-   "biweekly": 0,
-   "no_rate": 0
+   "eft": 1860.0
   },
   {
    "club": "Woodinville",
    "joins": 28,
-   "eft": 1770.0,
-   "biweekly": 0,
-   "no_rate": 1
+   "eft": 1770.0
   },
   {
    "club": "Hazel Dell",
    "joins": 52,
-   "eft": 2450.0,
-   "biweekly": 0,
-   "no_rate": 0
+   "eft": 2450.0
   },
   {
    "club": "Camas",
    "joins": 22,
-   "eft": 1275.0,
-   "biweekly": 0,
-   "no_rate": 0
+   "eft": 1275.0
   },
   {
    "club": "Vancouver Mall",
    "joins": 12,
-   "eft": 595.83,
-   "biweekly": 12,
-   "no_rate": 0
+   "eft": 595.83
   },
   {
    "club": "Tigard",
    "joins": 20,
-   "eft": 1105.0,
-   "biweekly": 20,
-   "no_rate": 0
+   "eft": 1105.0
+  }
+ ],
+ "unknown": [
+  {
+   "club": "Woodinville",
+   "plan": "Corporate MTM PPG aerospace",
+   "joins": 1
   }
  ]
 }
