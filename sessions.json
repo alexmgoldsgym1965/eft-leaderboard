@@ -1,5 +1,5 @@
 {
- "through": "2026-12-10",
+ "through": "2026-12-11",
  "period_start": "2026-12-01",
  "period_end": "2026-12-15",
  "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
@@ -10,15 +10,15 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0
+   "value": 0
   },
   {
    "club": "Woodinville",
-   "sessions": 57,
-   "yesterday": 4,
-   "completed": 57,
+   "sessions": 66,
+   "yesterday": 8,
+   "completed": 66,
    "late_cancel": 0,
-   "value": 4660.0
+   "value": 5365
   },
   {
    "club": "Hazel Dell",
@@ -26,15 +26,15 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0
+   "value": 0
   },
   {
    "club": "Camas",
-   "sessions": 10,
-   "yesterday": 2,
-   "completed": 10,
+   "sessions": 13,
+   "yesterday": 0,
+   "completed": 13,
    "late_cancel": 0,
-   "value": 815.0
+   "value": 1045
   },
   {
    "club": "Vancouver Mall",
@@ -42,7 +42,7 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0
+   "value": 0
   },
   {
    "club": "Tigard",
@@ -50,45 +50,45 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0
+   "value": 0
   }
  ],
  "trainers": [
   {
    "name": "Steve O.",
    "club": "Woodinville",
-   "sessions": 27,
-   "yesterday": 3,
-   "completed": 27,
+   "sessions": 32,
+   "yesterday": 5,
+   "completed": 32,
    "late_cancel": 0,
-   "value": 2075.0
+   "value": 2455
+  },
+  {
+   "name": "Alana M.",
+   "club": "Woodinville",
+   "sessions": 18,
+   "yesterday": 3,
+   "completed": 18,
+   "late_cancel": 0,
+   "value": 1560
   },
   {
    "name": "Chloe M.",
    "club": "Woodinville",
    "sessions": 16,
-   "yesterday": 1,
+   "yesterday": 0,
    "completed": 16,
    "late_cancel": 0,
-   "value": 1350.0
-  },
-  {
-   "name": "Alana M.",
-   "club": "Woodinville",
-   "sessions": 14,
-   "yesterday": 0,
-   "completed": 14,
-   "late_cancel": 0,
-   "value": 1235.0
+   "value": 1350
   },
   {
    "name": "Shelly V.",
    "club": "Camas",
-   "sessions": 10,
-   "yesterday": 2,
-   "completed": 10,
+   "sessions": 13,
+   "yesterday": 0,
+   "completed": 13,
    "late_cancel": 0,
-   "value": 815.0
+   "value": 1045
   }
  ]
 }

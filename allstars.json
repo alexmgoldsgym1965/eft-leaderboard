@@ -1,5 +1,5 @@
 {
- "through": "2026-12-10",
+ "through": "2026-12-11",
  "period_start": "2026-12-01",
  "period_end": "2026-12-15",
  "people": [
@@ -7,7 +7,7 @@
    "name": "Aurora R.",
    "club": "Hazel Dell",
    "joins": 9,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 0,
    "mtm": 6,
    "gold_plus": 3
@@ -16,7 +16,7 @@
    "name": "Melissa F.",
    "club": "Woodinville",
    "joins": 8,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 3,
    "mtm": 5,
    "gold_plus": 0
@@ -25,7 +25,7 @@
    "name": "Kaitlyn M.",
    "club": "Tigard",
    "joins": 6,
-   "yesterday": 4,
+   "yesterday": 0,
    "annual": 4,
    "mtm": 2,
    "gold_plus": 0
@@ -34,9 +34,18 @@
    "name": "Richard C.",
    "club": "Kirkland",
    "joins": 5,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 4,
    "mtm": 1,
+   "gold_plus": 0
+  },
+  {
+   "name": "Daphne B.",
+   "club": "Kirkland",
+   "joins": 5,
+   "yesterday": 0,
+   "annual": 2,
+   "mtm": 3,
    "gold_plus": 0
   },
   {
@@ -49,6 +58,24 @@
    "gold_plus": 0
   },
   {
+   "name": "Cesar V.",
+   "club": "Hazel Dell",
+   "joins": 5,
+   "yesterday": 1,
+   "annual": 5,
+   "mtm": 0,
+   "gold_plus": 0
+  },
+  {
+   "name": "Bryson H.",
+   "club": "Woodinville",
+   "joins": 5,
+   "yesterday": 2,
+   "annual": 4,
+   "mtm": 1,
+   "gold_plus": 0
+  },
+  {
    "name": "Alex M.",
    "club": "Woodinville",
    "joins": 5,
@@ -58,28 +85,28 @@
    "gold_plus": 0
   },
   {
-   "name": "Daphne B.",
-   "club": "Kirkland",
-   "joins": 5,
-   "yesterday": 1,
-   "annual": 2,
-   "mtm": 3,
-   "gold_plus": 0
-  },
-  {
-   "name": "Cesar V.",
-   "club": "Hazel Dell",
+   "name": "Jayden K.",
+   "club": "Camas",
    "joins": 4,
-   "yesterday": 0,
+   "yesterday": 2,
    "annual": 4,
    "mtm": 0,
    "gold_plus": 0
   },
   {
+   "name": "Sydney P.",
+   "club": "Camas",
+   "joins": 3,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 2
+  },
+  {
    "name": "Will C.",
    "club": "Kirkland",
    "joins": 3,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 1,
    "mtm": 2,
    "gold_plus": 0
@@ -88,19 +115,10 @@
    "name": "Shawna C.",
    "club": "Vancouver Mall",
    "joins": 3,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 1,
    "mtm": 2,
    "gold_plus": 0
-  },
-  {
-   "name": "Sydney P.",
-   "club": "Camas",
-   "joins": 3,
-   "yesterday": 1,
-   "annual": 0,
-   "mtm": 1,
-   "gold_plus": 2
   },
   {
    "name": "Braeden S.",
@@ -112,12 +130,12 @@
    "gold_plus": 0
   },
   {
-   "name": "Bryson H.",
-   "club": "Woodinville",
+   "name": "Mera G.",
+   "club": "Hazel Dell",
    "joins": 3,
-   "yesterday": 0,
-   "annual": 2,
-   "mtm": 1,
+   "yesterday": 2,
+   "annual": 3,
+   "mtm": 0,
    "gold_plus": 0
   },
   {
@@ -139,21 +157,21 @@
    "gold_plus": 1
   },
   {
-   "name": "Tatum B.",
-   "club": "Kirkland",
-   "joins": 2,
-   "yesterday": 0,
-   "annual": 1,
-   "mtm": 1,
-   "gold_plus": 0
-  },
-  {
    "name": "Jazmin O.",
    "club": "Camas",
    "joins": 2,
    "yesterday": 0,
    "annual": 2,
    "mtm": 0,
+   "gold_plus": 0
+  },
+  {
+   "name": "Tatum B.",
+   "club": "Kirkland",
+   "joins": 2,
+   "yesterday": 0,
+   "annual": 1,
+   "mtm": 1,
    "gold_plus": 0
   },
   {
@@ -166,10 +184,10 @@
    "gold_plus": 0
   },
   {
-   "name": "Jayden K.",
-   "club": "Camas",
+   "name": "Luke B.",
+   "club": "Tigard",
    "joins": 2,
-   "yesterday": 0,
+   "yesterday": 2,
    "annual": 2,
    "mtm": 0,
    "gold_plus": 0
@@ -202,21 +220,21 @@
    "gold_plus": 0
   },
   {
-   "name": "Ashley H.",
-   "club": "Hazel Dell",
-   "joins": 1,
-   "yesterday": 0,
-   "annual": 1,
-   "mtm": 0,
-   "gold_plus": 0
-  },
-  {
    "name": "Sebastian T.",
    "club": "Kirkland",
    "joins": 1,
    "yesterday": 0,
    "annual": 0,
    "mtm": 1,
+   "gold_plus": 0
+  },
+  {
+   "name": "Melissa F.",
+   "club": "Kirkland",
+   "joins": 1,
+   "yesterday": 0,
+   "annual": 1,
+   "mtm": 0,
    "gold_plus": 0
   },
   {
@@ -229,7 +247,52 @@
    "gold_plus": 0
   },
   {
-   "name": "Mera G.",
+   "name": "James M.",
+   "club": "Tigard",
+   "joins": 1,
+   "yesterday": 0,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 0
+  },
+  {
+   "name": "Elia K.",
+   "club": "Vancouver Mall",
+   "joins": 1,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 0
+  },
+  {
+   "name": "Aspen S.",
+   "club": "Vancouver Mall",
+   "joins": 1,
+   "yesterday": 0,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 0
+  },
+  {
+   "name": "Ashley H.",
+   "club": "Hazel Dell",
+   "joins": 1,
+   "yesterday": 0,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 0
+  },
+  {
+   "name": "Ellinor P.",
+   "club": "Hazel Dell",
+   "joins": 1,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 0
+  },
+  {
+   "name": "Lane B.",
    "club": "Hazel Dell",
    "joins": 1,
    "yesterday": 0,
@@ -247,51 +310,6 @@
    "gold_plus": 0
   },
   {
-   "name": "Elia K.",
-   "club": "Vancouver Mall",
-   "joins": 1,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 1,
-   "gold_plus": 0
-  },
-  {
-   "name": "James M.",
-   "club": "Tigard",
-   "joins": 1,
-   "yesterday": 0,
-   "annual": 1,
-   "mtm": 0,
-   "gold_plus": 0
-  },
-  {
-   "name": "Aspen S.",
-   "club": "Vancouver Mall",
-   "joins": 1,
-   "yesterday": 0,
-   "annual": 1,
-   "mtm": 0,
-   "gold_plus": 0
-  },
-  {
-   "name": "Melissa F.",
-   "club": "Kirkland",
-   "joins": 1,
-   "yesterday": 0,
-   "annual": 1,
-   "mtm": 0,
-   "gold_plus": 0
-  },
-  {
-   "name": "Ellinor P.",
-   "club": "Hazel Dell",
-   "joins": 1,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 1,
-   "gold_plus": 0
-  },
-  {
    "name": "Dylan S.",
    "club": "Woodinville",
    "joins": 1,
@@ -301,19 +319,10 @@
    "gold_plus": 0
   },
   {
-   "name": "Lane B.",
-   "club": "Hazel Dell",
-   "joins": 1,
-   "yesterday": 1,
-   "annual": 1,
-   "mtm": 0,
-   "gold_plus": 0
-  },
-  {
    "name": "Judy R.",
    "club": "Woodinville",
    "joins": 1,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 1,
    "mtm": 0,
    "gold_plus": 0
