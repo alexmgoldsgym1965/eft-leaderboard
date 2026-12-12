@@ -1,4 +1,6 @@
 {
  "note": "Monthly EFT rates Alex has confirmed for payment plans whose name does not end in a dollar amount. Key = exact Agreement Payment Plan name as printed in the ABC joins report (lines joined with a single space). Value = monthly dues in dollars. These take priority over the rate read from the plan name.",
- "plans": {}
+ "plans": {
+  "Corporate MTM PPG aerospace": 32.02
+ }
 }

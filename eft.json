@@ -9,8 +9,8 @@
   },
   {
    "club": "Woodinville",
-   "joins": 28,
-   "eft": 1770.0
+   "joins": 29,
+   "eft": 1802.02
   },
   {
    "club": "Hazel Dell",
@@ -33,11 +33,5 @@
    "eft": 1105.0
   }
  ],
- "unknown": [
-  {
-   "club": "Woodinville",
-   "plan": "Corporate MTM PPG aerospace",
-   "joins": 1
-  }
- ]
+ "unknown": []
 }
