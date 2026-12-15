@@ -1,5 +1,5 @@
 {
- "through": "2026-12-13",
+ "through": "2026-12-14",
  "period_start": "2026-12-01",
  "period_end": "2026-12-15",
  "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
@@ -14,11 +14,11 @@
   },
   {
    "club": "Woodinville",
-   "sessions": 71,
-   "yesterday": 0,
-   "completed": 71,
+   "sessions": 81,
+   "yesterday": 10,
+   "completed": 81,
    "late_cancel": 0,
-   "value": 5775
+   "value": 6525
   },
   {
    "club": "Hazel Dell",
@@ -30,11 +30,11 @@
   },
   {
    "club": "Camas",
-   "sessions": 13,
-   "yesterday": 0,
-   "completed": 13,
+   "sessions": 14,
+   "yesterday": 1,
+   "completed": 14,
    "late_cancel": 0,
-   "value": 1045
+   "value": 1125
   },
   {
    "club": "Vancouver Mall",
@@ -57,38 +57,38 @@
   {
    "name": "Steve O.",
    "club": "Woodinville",
-   "sessions": 33,
-   "yesterday": 0,
-   "completed": 33,
+   "sessions": 38,
+   "yesterday": 5,
+   "completed": 38,
    "late_cancel": 0,
-   "value": 2530
+   "value": 2830
   },
   {
    "name": "Chloe M.",
    "club": "Woodinville",
-   "sessions": 20,
-   "yesterday": 0,
-   "completed": 20,
+   "sessions": 23,
+   "yesterday": 3,
+   "completed": 23,
    "late_cancel": 0,
-   "value": 1685
+   "value": 1960
   },
   {
    "name": "Alana M.",
    "club": "Woodinville",
-   "sessions": 18,
-   "yesterday": 0,
-   "completed": 18,
+   "sessions": 20,
+   "yesterday": 2,
+   "completed": 20,
    "late_cancel": 0,
-   "value": 1560
+   "value": 1735
   },
   {
    "name": "Shelly V.",
    "club": "Camas",
-   "sessions": 13,
-   "yesterday": 0,
-   "completed": 13,
+   "sessions": 14,
+   "yesterday": 1,
+   "completed": 14,
    "late_cancel": 0,
-   "value": 1045
+   "value": 1125
   }
  ]
 }

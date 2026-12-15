@@ -1,36 +1,36 @@
 {
- "through": "2026-12-13",
+ "through": "2026-12-14",
  "month_start": "2026-12-01",
  "clubs": [
   {
    "club": "Kirkland",
-   "joins": 30,
-   "eft": 1980.0
+   "joins": 31,
+   "eft": 2050.0
   },
   {
    "club": "Woodinville",
-   "joins": 32,
-   "eft": 2002.02
+   "joins": 35,
+   "eft": 2192.02
   },
   {
    "club": "Hazel Dell",
-   "joins": 59,
-   "eft": 2790.0
+   "joins": 66,
+   "eft": 3080.0
   },
   {
    "club": "Camas",
-   "joins": 30,
-   "eft": 1720.0
+   "joins": 34,
+   "eft": 1910.0
   },
   {
    "club": "Vancouver Mall",
-   "joins": 15,
-   "eft": 736.67
+   "joins": 17,
+   "eft": 823.33
   },
   {
    "club": "Tigard",
-   "joins": 26,
-   "eft": 1397.5
+   "joins": 29,
+   "eft": 1592.5
   }
  ],
  "unknown": []
