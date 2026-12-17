@@ -1,0 +1,61 @@
+{
+ "through": "2026-12-16",
+ "period_start": "2026-12-16",
+ "period_end": "2026-12-31",
+ "people": [
+  {
+   "name": "Tyler J.",
+   "club": "Camas",
+   "joins": 2,
+   "yesterday": 2,
+   "annual": 0,
+   "mtm": 2,
+   "gold_plus": 0
+  },
+  {
+   "name": "Mari J.",
+   "club": "Camas",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 1
+  },
+  {
+   "name": "Luke B.",
+   "club": "Tigard",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 0
+  },
+  {
+   "name": "Tanner P.",
+   "club": "Hazel Dell",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 1
+  },
+  {
+   "name": "Lane B.",
+   "club": "Hazel Dell",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 0
+  },
+  {
+   "name": "Melissa F.",
+   "club": "Woodinville",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 0
+  }
+ ]
+}

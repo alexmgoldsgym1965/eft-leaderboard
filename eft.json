@@ -1,11 +1,11 @@
 {
- "through": "2026-12-15",
+ "through": "2026-12-16",
  "month_start": "2026-12-01",
  "clubs": [
   {
    "club": "Kirkland",
-   "joins": 33,
-   "eft": 2170.0
+   "joins": 34,
+   "eft": 2230.0
   },
   {
    "club": "Woodinville",
@@ -14,13 +14,13 @@
   },
   {
    "club": "Hazel Dell",
-   "joins": 69,
-   "eft": 3220.0
+   "joins": 71,
+   "eft": 3365.0
   },
   {
    "club": "Camas",
-   "joins": 34,
-   "eft": 1910.0
+   "joins": 37,
+   "eft": 2105.0
   },
   {
    "club": "Vancouver Mall",
@@ -29,9 +29,15 @@
   },
   {
    "club": "Tigard",
-   "joins": 34,
-   "eft": 1830.83
+   "joins": 37,
+   "eft": 1982.5
   }
  ],
- "unknown": []
+ "unknown": [
+  {
+   "club": "Woodinville",
+   "plan": "Corporate MTM Swim Parent",
+   "joins": 1
+  }
+ ]
 }

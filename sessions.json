@@ -1,7 +1,7 @@
 {
- "through": "2026-12-15",
- "period_start": "2026-12-01",
- "period_end": "2026-12-15",
+ "through": "2026-12-16",
+ "period_start": "2026-12-16",
+ "period_end": "2026-12-31",
  "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
  "clubs": [
   {
@@ -14,11 +14,11 @@
   },
   {
    "club": "Woodinville",
-   "sessions": 88,
+   "sessions": 7,
    "yesterday": 7,
-   "completed": 88,
+   "completed": 7,
    "late_cancel": 0,
-   "value": 7145
+   "value": 560
   },
   {
    "club": "Hazel Dell",
@@ -30,11 +30,11 @@
   },
   {
    "club": "Camas",
-   "sessions": 14,
-   "yesterday": 0,
-   "completed": 14,
+   "sessions": 2,
+   "yesterday": 2,
+   "completed": 2,
    "late_cancel": 0,
-   "value": 1125
+   "value": 155
   },
   {
    "club": "Vancouver Mall",
@@ -57,38 +57,47 @@
   {
    "name": "Steve O.",
    "club": "Woodinville",
-   "sessions": 40,
-   "yesterday": 2,
-   "completed": 40,
+   "sessions": 3,
+   "yesterday": 3,
+   "completed": 3,
    "late_cancel": 0,
-   "value": 2985
-  },
-  {
-   "name": "Chloe M.",
-   "club": "Woodinville",
-   "sessions": 27,
-   "yesterday": 4,
-   "completed": 27,
-   "late_cancel": 0,
-   "value": 2315
-  },
-  {
-   "name": "Alana M.",
-   "club": "Woodinville",
-   "sessions": 21,
-   "yesterday": 1,
-   "completed": 21,
-   "late_cancel": 0,
-   "value": 1845
+   "value": 225
   },
   {
    "name": "Shelly V.",
    "club": "Camas",
-   "sessions": 14,
-   "yesterday": 0,
-   "completed": 14,
+   "sessions": 2,
+   "yesterday": 2,
+   "completed": 2,
    "late_cancel": 0,
-   "value": 1125
+   "value": 155
+  },
+  {
+   "name": "Alana M.",
+   "club": "Woodinville",
+   "sessions": 2,
+   "yesterday": 2,
+   "completed": 2,
+   "late_cancel": 0,
+   "value": 175
+  },
+  {
+   "name": "Chloe M.",
+   "club": "Woodinville",
+   "sessions": 1,
+   "yesterday": 1,
+   "completed": 1,
+   "late_cancel": 0,
+   "value": 85
+  },
+  {
+   "name": "Lesley S.",
+   "club": "Woodinville",
+   "sessions": 1,
+   "yesterday": 1,
+   "completed": 1,
+   "late_cancel": 0,
+   "value": 75
   }
  ]
 }
