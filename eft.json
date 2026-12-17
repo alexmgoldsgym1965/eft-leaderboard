@@ -9,8 +9,8 @@
   },
   {
    "club": "Woodinville",
-   "joins": 38,
-   "eft": 2382.02
+   "joins": 39,
+   "eft": 2452.02
   },
   {
    "club": "Hazel Dell",
@@ -33,11 +33,5 @@
    "eft": 1982.5
   }
  ],
- "unknown": [
-  {
-   "club": "Woodinville",
-   "plan": "Corporate MTM Swim Parent",
-   "joins": 1
-  }
- ]
+ "unknown": []
 }
