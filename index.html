@@ -88,10 +88,10 @@
 </div>
 </div>
 </div>
-<div id="pane-stars" hidden><div class="podium" id="podium"></div><div class="wrap"><table id="stars"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">Joins each team member personally sold this pay period (1st-15th or 16th-end of month), using the same rules as the Joins tab. Online web joins are not credited to anyone.</div></div>
+<div id="pane-stars" hidden><div class="podium" id="podium"></div><div class="wrap"><table id="stars"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">Joins each team member personally sold this pay period (1st-15th or 16th-end of month), using the same rules as the Joins tab. MTD is their total for the month so far. Online web joins are not credited to anyone.</div></div>
 <div id="pane-sessions" hidden><div class="wrap"><table id="sessclubs"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div>
 <h2 class="sec">Trainers</h2>
-<div class="wrap"><table id="sesstrainers"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">PT sessions serviced this pay period (1st-15th or 16th-end of month): completed sessions plus late cancels that were charged. Value is the session price.</div></div>
+<div class="wrap"><table id="sesstrainers"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">PT sessions serviced this pay period (1st-15th or 16th-end of month): completed sessions plus late cancels that were charged. Value is the session price. MTD is the total for the month so far.</div></div>
 <div id="pane-service" hidden><div class="wrap"><table id="service"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
 <div id="pane-eft" hidden><div class="wrap narrow"><table id="eft"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
 <script>
@@ -196,27 +196,28 @@ function renderSessions(d) {
   document.getElementById("sess-day").textContent = fmtDay.format(new Date(d.through + "T00:00:00Z"));
   const st = document.getElementById("sessstars"); st.replaceChildren();
   const sh = st.appendChild(el("thead")).appendChild(el("tr"));
-  [["Location", "club"], ["Trainer", "left"], ["Yesterday", "sep"], ["Pay Period"]].forEach(([t, c]) => sh.appendChild(el("th", c, t)));
+  [["Location", "club"], ["Trainer", "left"], ["Yesterday", "sep"], ["Pay Period"], ["MTD", "sep"]].forEach(([t, c]) => sh.appendChild(el("th", c, t)));
   const sb = st.appendChild(el("tbody"));
-  const daily = (d.trainers || []).filter(p => p.sessions > 0).slice().sort((a, b) => (b.yesterday || 0) - (a.yesterday || 0) || b.sessions - a.sessions || a.name.localeCompare(b.name));
-  if (!daily.length) { const td = sb.appendChild(el("tr")).appendChild(el("td", "msg", "No sessions serviced yet this pay period.")); td.colSpan = 4; }
+  const daily = (d.trainers || []).filter(p => p.sessions > 0 || p.mtd > 0).slice().sort((a, b) => (b.yesterday || 0) - (a.yesterday || 0) || b.sessions - a.sessions || (b.mtd || 0) - (a.mtd || 0) || a.name.localeCompare(b.name));
+  if (!daily.length) { const td = sb.appendChild(el("tr")).appendChild(el("td", "msg", "No sessions serviced yet this pay period.")); td.colSpan = 5; }
   daily.forEach(p => {
     const tr = sb.appendChild(el("tr"));
     tr.appendChild(el("td", "club loc", p.club));
     tr.appendChild(el("td", "left", p.name));
     tr.appendChild(el("td", "mtd sep" + (p.yesterday ? "" : " dim"), p.yesterday || 0));
-    tr.appendChild(el("td", "", p.sessions));
+    tr.appendChild(el("td", p.sessions ? "" : "dim", p.sessions));
+    tr.appendChild(el("td", "sep", mtdOf(d, p, "sessions")));
   });
-  const people = (d.trainers || []).slice().sort((a, b) => b.sessions - a.sessions || b.value - a.value || a.name.localeCompare(b.name));
+  const people = (d.trainers || []).slice().sort((a, b) => b.sessions - a.sessions || b.value - a.value || (b.mtd || 0) - (a.mtd || 0) || a.name.localeCompare(b.name));
   let rank = 0, prev = null; people.forEach((p, i) => { if (p.sessions !== prev) { rank = i + 1; prev = p.sessions; } p.rank = rank; });
   const tt = document.getElementById("sesstrainers"); tt.replaceChildren();
   const h2 = tt.appendChild(el("thead")).appendChild(el("tr"));
-  [["#"],["Trainer","club"],["Club"],["Sessions","sep"],["Yesterday"],["Completed","sep"],["Late Cancel"],["Value","sep"]].forEach(([t, c]) => h2.appendChild(el("th", c || "", t)));
+  [["#"],["Trainer","club"],["Club"],["Sessions","sep"],["Yesterday"],["Completed","sep"],["Late Cancel"],["Value","sep"],["MTD","sep"]].forEach(([t, c]) => h2.appendChild(el("th", c || "", t)));
   const tb2 = tt.appendChild(el("tbody"));
-  if (!people.length) { const td = tb2.appendChild(el("tr")).appendChild(el("td", "msg", "No sessions serviced yet this pay period.")); td.colSpan = 8; }
+  if (!people.length) { const td = tb2.appendChild(el("tr")).appendChild(el("td", "msg", "No sessions serviced yet this pay period.")); td.colSpan = 9; }
   people.forEach(p => {
-    const tr = tb2.appendChild(el("tr", p.rank <= 3 ? "top" : ""));
-    tr.appendChild(el("td", "", p.rank));
+    const tr = tb2.appendChild(el("tr", p.sessions && p.rank <= 3 ? "top" : ""));
+    tr.appendChild(el("td", "", p.sessions ? p.rank : ""));
     tr.appendChild(el("td", "club", p.name));
     tr.appendChild(el("td", "", p.club));
     tr.appendChild(el("td", "mtd sep", p.sessions));
@@ -224,34 +225,36 @@ function renderSessions(d) {
     tr.appendChild(el("td", "sep", p.completed));
     tr.appendChild(el("td", p.late_cancel ? "" : "dim", p.late_cancel));
     tr.appendChild(el("td", "sep", money(p.value)));
+    tr.appendChild(el("td", "sep", mtdOf(d, p, "sessions")));
   });
   if (location.hash === "#sessions") showTab("sessions");
 }
 function renderStarList(d) {
   const fmtDay = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
   const sd = document.getElementById("stars-day"); if (sd) sd.textContent = fmtDay.format(new Date(d.through + "T00:00:00Z"));
-  const people = (d.people || []).filter(p => p.joins > 0).slice().sort((a, b) => (b.yesterday || 0) - (a.yesterday || 0) || b.joins - a.joins || a.name.localeCompare(b.name));
+  const people = (d.people || []).filter(p => p.joins > 0 || p.mtd > 0).slice().sort((a, b) => (b.yesterday || 0) - (a.yesterday || 0) || b.joins - a.joins || (b.mtd || 0) - (a.mtd || 0) || a.name.localeCompare(b.name));
   const table = document.getElementById("starlist"); table.replaceChildren();
   const hr = table.appendChild(el("thead")).appendChild(el("tr"));
-  [["Location", "club"], ["Team Member", "left"], ["Yesterday", "sep"], ["Pay Period"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
+  [["Location", "club"], ["Team Member", "left"], ["Yesterday", "sep"], ["Pay Period"], ["MTD", "sep"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
   const tb = table.appendChild(el("tbody"));
-  if (!people.length) { const tr = tb.appendChild(el("tr")); const td = tr.appendChild(el("td", "msg", "No team member joins yet this pay period.")); td.colSpan = 4; return; }
+  if (!people.length) { const tr = tb.appendChild(el("tr")); const td = tr.appendChild(el("td", "msg", "No team member joins yet this pay period.")); td.colSpan = 5; return; }
   people.forEach(p => {
     const tr = tb.appendChild(el("tr"));
     tr.appendChild(el("td", "club loc", p.club));
     tr.appendChild(el("td", "left", p.name));
     tr.appendChild(el("td", "mtd sep" + (p.yesterday ? "" : " dim"), p.yesterday || 0));
-    tr.appendChild(el("td", "", p.joins));
+    tr.appendChild(el("td", p.joins ? "" : "dim", p.joins));
+    tr.appendChild(el("td", "sep", mtdOf(d, p, "joins")));
   });
 }
 function renderStars(d) {
   renderStarList(d);
   THRU.stars = ppThru(d.through);
-  const people = (d.people || []).slice().sort((a, b) => b.joins - a.joins || b.gold_plus - a.gold_plus || b.annual - a.annual || a.name.localeCompare(b.name));
+  const people = (d.people || []).slice().sort((a, b) => b.joins - a.joins || b.gold_plus - a.gold_plus || b.annual - a.annual || (b.mtd || 0) - (a.mtd || 0) || a.name.localeCompare(b.name));
   let rank = 0, prev = null;
   people.forEach((p, i) => { if (p.joins !== prev) { rank = i + 1; prev = p.joins; } p.rank = rank; });
   const pod = document.getElementById("podium"); pod.replaceChildren();
-  people.slice(0, 3).forEach((p, i) => {
+  people.filter(p => p.joins > 0).slice(0, 3).forEach((p, i) => {
     const card = pod.appendChild(el("div", "card c" + (i + 1)));
     card.appendChild(el("div", "place", ["1st", "2nd", "3rd"][p.rank - 1] || p.rank + "th"));
     card.appendChild(el("div", "who", p.name));
@@ -261,17 +264,18 @@ function renderStars(d) {
   });
   const table = document.getElementById("stars"); table.replaceChildren();
   const hr = table.appendChild(el("thead")).appendChild(el("tr"));
-  [["#"],["Team Member","club"],["Club"],["Joins","sep"],["12mo"],["MTM"],["Gold Plus"]].forEach(([t, c]) => hr.appendChild(el("th", c || "", t)));
+  [["#"],["Team Member","club"],["Club"],["Joins","sep"],["12mo"],["MTM"],["Gold Plus"],["MTD","sep"]].forEach(([t, c]) => hr.appendChild(el("th", c || "", t)));
   const tb = table.appendChild(el("tbody"));
   people.forEach(p => {
-    const tr = tb.appendChild(el("tr", p.rank <= 3 ? "top" : ""));
-    tr.appendChild(el("td", "", p.rank));
+    const tr = tb.appendChild(el("tr", p.joins && p.rank <= 3 ? "top" : ""));
+    tr.appendChild(el("td", "", p.joins ? p.rank : ""));
     tr.appendChild(el("td", "club", p.name));
     tr.appendChild(el("td", "", p.club));
     tr.appendChild(el("td", "mtd sep", p.joins));
     tr.appendChild(el("td", p.annual ? "" : "dim", p.annual));
     tr.appendChild(el("td", p.mtm ? "" : "dim", p.mtm));
     tr.appendChild(el("td", p.gold_plus ? "" : "dim", p.gold_plus));
+    tr.appendChild(el("td", "sep", mtdOf(d, p, "joins")));
   });
   if (location.hash === "#stars") showTab("stars");
 }
@@ -306,6 +310,7 @@ Promise.all([fetch(BASE + "data.json" + bust).then(r => r.json()), fetch("goals.
   .then(([joins, goals]) => render(joins, goals))
   .catch(() => { document.getElementById("board").innerHTML = '<tbody><tr><td class="msg">Could not load the leaderboard.</td></tr></tbody>'; });
 
+function mtdOf(d, p, key) { return p.mtd !== undefined ? p.mtd : (/-01$/.test(d.period_start || "") ? p[key] : ""); }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
 function render(joins, goals) {

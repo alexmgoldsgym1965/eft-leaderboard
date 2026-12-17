@@ -10,43 +10,8 @@
    "yesterday": 2,
    "annual": 0,
    "mtm": 2,
-   "gold_plus": 0
-  },
-  {
-   "name": "Mari J.",
-   "club": "Camas",
-   "joins": 1,
-   "yesterday": 1,
-   "annual": 0,
-   "mtm": 0,
-   "gold_plus": 1
-  },
-  {
-   "name": "Luke B.",
-   "club": "Tigard",
-   "joins": 1,
-   "yesterday": 1,
-   "annual": 0,
-   "mtm": 1,
-   "gold_plus": 0
-  },
-  {
-   "name": "Tanner P.",
-   "club": "Hazel Dell",
-   "joins": 1,
-   "yesterday": 1,
-   "annual": 0,
-   "mtm": 0,
-   "gold_plus": 1
-  },
-  {
-   "name": "Lane B.",
-   "club": "Hazel Dell",
-   "joins": 1,
-   "yesterday": 1,
-   "annual": 0,
-   "mtm": 1,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "mtd": 5
   },
   {
    "name": "Melissa F.",
@@ -55,7 +20,408 @@
    "yesterday": 1,
    "annual": 0,
    "mtm": 1,
-   "gold_plus": 0
+   "gold_plus": 0,
+   "mtd": 12
+  },
+  {
+   "name": "Tanner P.",
+   "club": "Hazel Dell",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 1,
+   "mtd": 7
+  },
+  {
+   "name": "Luke B.",
+   "club": "Tigard",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 0,
+   "mtd": 5
+  },
+  {
+   "name": "Mari J.",
+   "club": "Camas",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 1,
+   "mtd": 4
+  },
+  {
+   "name": "Lane B.",
+   "club": "Hazel Dell",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 0,
+   "mtd": 2
+  },
+  {
+   "name": "Aurora R.",
+   "club": "Hazel Dell",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 10
+  },
+  {
+   "name": "Cesar V.",
+   "club": "Hazel Dell",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 10
+  },
+  {
+   "name": "Jayden K.",
+   "club": "Camas",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 6
+  },
+  {
+   "name": "Kaitlyn M.",
+   "club": "Tigard",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 6
+  },
+  {
+   "name": "Richard C.",
+   "club": "Kirkland",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 6
+  },
+  {
+   "name": "Alex M.",
+   "club": "Woodinville",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 5
+  },
+  {
+   "name": "Bryson H.",
+   "club": "Woodinville",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 5
+  },
+  {
+   "name": "Daphne B.",
+   "club": "Kirkland",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 5
+  },
+  {
+   "name": "Braeden S.",
+   "club": "Hazel Dell",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 4
+  },
+  {
+   "name": "Sydney P.",
+   "club": "Camas",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 4
+  },
+  {
+   "name": "Dylan S.",
+   "club": "Woodinville",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 3
+  },
+  {
+   "name": "Gaby F.",
+   "club": "Camas",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 3
+  },
+  {
+   "name": "Mera G.",
+   "club": "Hazel Dell",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 3
+  },
+  {
+   "name": "Miranda J.",
+   "club": "Vancouver Mall",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 3
+  },
+  {
+   "name": "Shawna C.",
+   "club": "Vancouver Mall",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 3
+  },
+  {
+   "name": "Will C.",
+   "club": "Kirkland",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 3
+  },
+  {
+   "name": "Eliza C.",
+   "club": "Tigard",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 2
+  },
+  {
+   "name": "Ethan H.",
+   "club": "Kirkland",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 2
+  },
+  {
+   "name": "Faith R.",
+   "club": "Tigard",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 2
+  },
+  {
+   "name": "Jazmin O.",
+   "club": "Camas",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 2
+  },
+  {
+   "name": "John W.",
+   "club": "Tigard",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 2
+  },
+  {
+   "name": "Jonas V.",
+   "club": "Woodinville",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 2
+  },
+  {
+   "name": "Riley C.",
+   "club": "Camas",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 2
+  },
+  {
+   "name": "Tatum B.",
+   "club": "Kirkland",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 2
+  },
+  {
+   "name": "Ashley H.",
+   "club": "Hazel Dell",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Aspen S.",
+   "club": "Vancouver Mall",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Briannah M.",
+   "club": "Woodinville",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Elia K.",
+   "club": "Vancouver Mall",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Ellinor P.",
+   "club": "Hazel Dell",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Gustavo L.",
+   "club": "Vancouver Mall",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Isaac C.",
+   "club": "Vancouver Mall",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "James M.",
+   "club": "Tigard",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Judy R.",
+   "club": "Woodinville",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Melissa F.",
+   "club": "Kirkland",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Riah P.",
+   "club": "Hazel Dell",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Sebastian T.",
+   "club": "Kirkland",
+   "joins": 0,
+   "yesterday": 0,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
   }
  ]
 }

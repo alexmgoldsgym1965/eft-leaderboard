@@ -10,7 +10,8 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0
+   "value": 0,
+   "mtd": 0
   },
   {
    "club": "Woodinville",
@@ -18,7 +19,8 @@
    "yesterday": 7,
    "completed": 7,
    "late_cancel": 0,
-   "value": 560
+   "value": 560,
+   "mtd": 95
   },
   {
    "club": "Hazel Dell",
@@ -26,7 +28,8 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0
+   "value": 0,
+   "mtd": 0
   },
   {
    "club": "Camas",
@@ -34,7 +37,8 @@
    "yesterday": 2,
    "completed": 2,
    "late_cancel": 0,
-   "value": 155
+   "value": 155,
+   "mtd": 16
   },
   {
    "club": "Vancouver Mall",
@@ -42,7 +46,8 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0
+   "value": 0,
+   "mtd": 0
   },
   {
    "club": "Tigard",
@@ -50,7 +55,8 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0
+   "value": 0,
+   "mtd": 0
   }
  ],
  "trainers": [
@@ -61,16 +67,8 @@
    "yesterday": 3,
    "completed": 3,
    "late_cancel": 0,
-   "value": 225
-  },
-  {
-   "name": "Shelly V.",
-   "club": "Camas",
-   "sessions": 2,
-   "yesterday": 2,
-   "completed": 2,
-   "late_cancel": 0,
-   "value": 155
+   "value": 225,
+   "mtd": 43
   },
   {
    "name": "Alana M.",
@@ -79,7 +77,18 @@
    "yesterday": 2,
    "completed": 2,
    "late_cancel": 0,
-   "value": 175
+   "value": 175,
+   "mtd": 23
+  },
+  {
+   "name": "Shelly V.",
+   "club": "Camas",
+   "sessions": 2,
+   "yesterday": 2,
+   "completed": 2,
+   "late_cancel": 0,
+   "value": 155,
+   "mtd": 16
   },
   {
    "name": "Chloe M.",
@@ -88,7 +97,8 @@
    "yesterday": 1,
    "completed": 1,
    "late_cancel": 0,
-   "value": 85
+   "value": 85,
+   "mtd": 28
   },
   {
    "name": "Lesley S.",
@@ -97,7 +107,8 @@
    "yesterday": 1,
    "completed": 1,
    "late_cancel": 0,
-   "value": 75
+   "value": 75,
+   "mtd": 1
   }
  ]
 }
