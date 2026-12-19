@@ -1,5 +1,5 @@
 {
- "through": "2026-12-17",
+ "through": "2026-12-18",
  "period_start": "2026-12-16",
  "period_end": "2026-12-31",
  "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
@@ -15,12 +15,12 @@
   },
   {
    "club": "Woodinville",
-   "sessions": 14,
-   "yesterday": 7,
-   "completed": 14,
+   "sessions": 23,
+   "yesterday": 9,
+   "completed": 23,
    "late_cancel": 0,
-   "value": 1055,
-   "mtd": 102
+   "value": 1675.0,
+   "mtd": 111
   },
   {
    "club": "Hazel Dell",
@@ -33,12 +33,12 @@
   },
   {
    "club": "Camas",
-   "sessions": 2,
+   "sessions": 3,
    "yesterday": 0,
-   "completed": 2,
+   "completed": 3,
    "late_cancel": 0,
-   "value": 155,
-   "mtd": 19
+   "value": 235.0,
+   "mtd": 20
   },
   {
    "club": "Vancouver Mall",
@@ -63,52 +63,52 @@
   {
    "name": "Steve O.",
    "club": "Woodinville",
-   "sessions": 8,
-   "yesterday": 5,
-   "completed": 8,
+   "sessions": 14,
+   "yesterday": 6,
+   "completed": 14,
    "late_cancel": 0,
-   "value": 535,
-   "mtd": 48
+   "value": 915.0,
+   "mtd": 54
+  },
+  {
+   "name": "Alana M.",
+   "club": "Woodinville",
+   "sessions": 4,
+   "yesterday": 2,
+   "completed": 4,
+   "late_cancel": 0,
+   "value": 340.0,
+   "mtd": 25
   },
   {
    "name": "Chloe M.",
    "club": "Woodinville",
    "sessions": 3,
-   "yesterday": 2,
+   "yesterday": 0,
    "completed": 3,
    "late_cancel": 0,
-   "value": 270,
+   "value": 270.0,
    "mtd": 30
-  },
-  {
-   "name": "Alana M.",
-   "club": "Woodinville",
-   "sessions": 2,
-   "yesterday": 0,
-   "completed": 2,
-   "late_cancel": 0,
-   "value": 175,
-   "mtd": 23
   },
   {
    "name": "Shelly V.",
    "club": "Camas",
-   "sessions": 2,
+   "sessions": 3,
    "yesterday": 0,
-   "completed": 2,
+   "completed": 3,
    "late_cancel": 0,
-   "value": 155,
-   "mtd": 19
+   "value": 235.0,
+   "mtd": 20
   },
   {
    "name": "Lesley S.",
    "club": "Woodinville",
-   "sessions": 1,
-   "yesterday": 0,
-   "completed": 1,
+   "sessions": 2,
+   "yesterday": 1,
+   "completed": 2,
    "late_cancel": 0,
-   "value": 75,
-   "mtd": 1
+   "value": 150.0,
+   "mtd": 2
   }
  ]
 }
