@@ -1,5 +1,5 @@
 {
- "through": "2026-12-19",
+ "through": "2026-12-20",
  "period_start": "2026-12-16",
  "period_end": "2026-12-31",
  "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
@@ -10,13 +10,13 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0,
+   "value": 0.0,
    "mtd": 0
   },
   {
    "club": "Woodinville",
    "sessions": 28,
-   "yesterday": 5,
+   "yesterday": 0,
    "completed": 28,
    "late_cancel": 0,
    "value": 2080.0,
@@ -28,7 +28,7 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0,
+   "value": 0.0,
    "mtd": 0
   },
   {
@@ -46,7 +46,7 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0,
+   "value": 0.0,
    "mtd": 0
   },
   {
@@ -55,7 +55,7 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0,
+   "value": 0.0,
    "mtd": 0
   }
  ],
@@ -64,7 +64,7 @@
    "name": "Steve O.",
    "club": "Woodinville",
    "sessions": 15,
-   "yesterday": 1,
+   "yesterday": 0,
    "completed": 15,
    "late_cancel": 0,
    "value": 990.0,
@@ -74,7 +74,7 @@
    "name": "Chloe M.",
    "club": "Woodinville",
    "sessions": 7,
-   "yesterday": 4,
+   "yesterday": 0,
    "completed": 7,
    "late_cancel": 0,
    "value": 600.0,
