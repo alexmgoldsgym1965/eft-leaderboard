@@ -1,5 +1,5 @@
 {
- "through": "2026-12-20",
+ "through": "2026-12-21",
  "period_start": "2026-12-16",
  "period_end": "2026-12-31",
  "people": [
@@ -7,11 +7,21 @@
    "name": "Daphne B.",
    "club": "Kirkland",
    "joins": 5,
-   "yesterday": 2,
+   "yesterday": 0,
    "annual": 2,
    "mtm": 3,
    "gold_plus": 0,
    "mtd": 10
+  },
+  {
+   "name": "Jayden K.",
+   "club": "Camas",
+   "joins": 3,
+   "yesterday": 3,
+   "annual": 3,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 9
   },
   {
    "name": "Bryson H.",
@@ -67,7 +77,7 @@
    "name": "Riley C.",
    "club": "Camas",
    "joins": 2,
-   "yesterday": 2,
+   "yesterday": 0,
    "annual": 2,
    "mtm": 0,
    "gold_plus": 0,
@@ -82,6 +92,16 @@
    "mtm": 1,
    "gold_plus": 0,
    "mtd": 12
+  },
+  {
+   "name": "Aurora R.",
+   "club": "Hazel Dell",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 11
   },
   {
    "name": "Richard C.",
@@ -164,10 +184,20 @@
    "mtd": 3
   },
   {
+   "name": "John W.",
+   "club": "Tigard",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 0,
+   "mtd": 3
+  },
+  {
    "name": "Jonas V.",
    "club": "Woodinville",
    "joins": 1,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 1,
    "mtm": 0,
    "gold_plus": 0,
@@ -184,10 +214,20 @@
    "mtd": 2
   },
   {
+   "name": "Sebastian T.",
+   "club": "Kirkland",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 0,
+   "mtd": 2
+  },
+  {
    "name": "Atreal L.",
    "club": "Woodinville",
    "joins": 1,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 1,
    "mtm": 0,
    "gold_plus": 0,
@@ -224,16 +264,6 @@
    "mtd": 1
   },
   {
-   "name": "Aurora R.",
-   "club": "Hazel Dell",
-   "joins": 0,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 10
-  },
-  {
    "name": "Cesar V.",
    "club": "Hazel Dell",
    "joins": 0,
@@ -242,16 +272,6 @@
    "mtm": 0,
    "gold_plus": 0,
    "mtd": 10
-  },
-  {
-   "name": "Jayden K.",
-   "club": "Camas",
-   "joins": 0,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 6
   },
   {
    "name": "Kaitlyn M.",
@@ -315,16 +335,6 @@
   },
   {
    "name": "Faith R.",
-   "club": "Tigard",
-   "joins": 0,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 2
-  },
-  {
-   "name": "John W.",
    "club": "Tigard",
    "joins": 0,
    "yesterday": 0,
@@ -446,16 +456,6 @@
   {
    "name": "Riah P.",
    "club": "Hazel Dell",
-   "joins": 0,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 1
-  },
-  {
-   "name": "Sebastian T.",
-   "club": "Kirkland",
    "joins": 0,
    "yesterday": 0,
    "annual": 0,
