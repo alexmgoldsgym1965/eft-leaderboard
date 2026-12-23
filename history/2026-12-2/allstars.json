@@ -1,5 +1,5 @@
 {
- "through": "2026-12-21",
+ "through": "2026-12-22",
  "period_start": "2026-12-16",
  "period_end": "2026-12-31",
  "people": [
@@ -17,7 +17,7 @@
    "name": "Jayden K.",
    "club": "Camas",
    "joins": 3,
-   "yesterday": 3,
+   "yesterday": 0,
    "annual": 3,
    "mtm": 0,
    "gold_plus": 0,
@@ -54,6 +54,16 @@
    "mtd": 6
   },
   {
+   "name": "Melissa F.",
+   "club": "Woodinville",
+   "joins": 2,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 2,
+   "gold_plus": 0,
+   "mtd": 13
+  },
+  {
    "name": "Shawna C.",
    "club": "Vancouver Mall",
    "joins": 2,
@@ -84,17 +94,17 @@
    "mtd": 4
   },
   {
-   "name": "Melissa F.",
-   "club": "Woodinville",
+   "name": "Aurora R.",
+   "club": "Hazel Dell",
    "joins": 1,
    "yesterday": 0,
-   "annual": 0,
-   "mtm": 1,
+   "annual": 1,
+   "mtm": 0,
    "gold_plus": 0,
-   "mtd": 12
+   "mtd": 11
   },
   {
-   "name": "Aurora R.",
+   "name": "Cesar V.",
    "club": "Hazel Dell",
    "joins": 1,
    "yesterday": 1,
@@ -154,6 +164,16 @@
    "mtd": 4
   },
   {
+   "name": "Will C.",
+   "club": "Kirkland",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 4
+  },
+  {
    "name": "Eliza C.",
    "club": "Tigard",
    "joins": 1,
@@ -187,7 +207,7 @@
    "name": "John W.",
    "club": "Tigard",
    "joins": 1,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 0,
    "mtm": 1,
    "gold_plus": 0,
@@ -217,7 +237,7 @@
    "name": "Sebastian T.",
    "club": "Kirkland",
    "joins": 1,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 0,
    "mtm": 1,
    "gold_plus": 0,
@@ -264,16 +284,6 @@
    "mtd": 1
   },
   {
-   "name": "Cesar V.",
-   "club": "Hazel Dell",
-   "joins": 0,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 10
-  },
-  {
    "name": "Kaitlyn M.",
    "club": "Tigard",
    "joins": 0,
@@ -316,16 +326,6 @@
   {
    "name": "Miranda J.",
    "club": "Vancouver Mall",
-   "joins": 0,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 3
-  },
-  {
-   "name": "Will C.",
-   "club": "Kirkland",
    "joins": 0,
    "yesterday": 0,
    "annual": 0,
