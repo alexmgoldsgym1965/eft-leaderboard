@@ -1,5 +1,5 @@
 {
- "through": "2026-12-22",
+ "through": "2026-12-23",
  "period_start": "2026-12-16",
  "period_end": "2026-12-31",
  "people": [
@@ -14,6 +14,26 @@
    "mtd": 10
   },
   {
+   "name": "Melissa F.",
+   "club": "Woodinville",
+   "joins": 4,
+   "yesterday": 2,
+   "annual": 2,
+   "mtm": 2,
+   "gold_plus": 0,
+   "mtd": 15
+  },
+  {
+   "name": "Bryson H.",
+   "club": "Woodinville",
+   "joins": 4,
+   "yesterday": 1,
+   "annual": 4,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 9
+  },
+  {
    "name": "Jayden K.",
    "club": "Camas",
    "joins": 3,
@@ -22,16 +42,6 @@
    "mtm": 0,
    "gold_plus": 0,
    "mtd": 9
-  },
-  {
-   "name": "Bryson H.",
-   "club": "Woodinville",
-   "joins": 3,
-   "yesterday": 0,
-   "annual": 3,
-   "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 8
   },
   {
    "name": "Luke B.",
@@ -54,14 +64,24 @@
    "mtd": 6
   },
   {
-   "name": "Melissa F.",
-   "club": "Woodinville",
+   "name": "Tyler J.",
+   "club": "Camas",
+   "joins": 3,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 3,
+   "gold_plus": 0,
+   "mtd": 6
+  },
+  {
+   "name": "Mari J.",
+   "club": "Camas",
    "joins": 2,
    "yesterday": 1,
    "annual": 0,
-   "mtm": 2,
-   "gold_plus": 0,
-   "mtd": 13
+   "mtm": 1,
+   "gold_plus": 1,
+   "mtd": 5
   },
   {
    "name": "Shawna C.",
@@ -70,16 +90,6 @@
    "yesterday": 0,
    "annual": 2,
    "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 5
-  },
-  {
-   "name": "Tyler J.",
-   "club": "Camas",
-   "joins": 2,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 2,
    "gold_plus": 0,
    "mtd": 5
   },
@@ -107,7 +117,7 @@
    "name": "Cesar V.",
    "club": "Hazel Dell",
    "joins": 1,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 1,
    "mtm": 0,
    "gold_plus": 0,
@@ -154,20 +164,10 @@
    "mtd": 5
   },
   {
-   "name": "Mari J.",
-   "club": "Camas",
-   "joins": 1,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 0,
-   "gold_plus": 1,
-   "mtd": 4
-  },
-  {
    "name": "Will C.",
    "club": "Kirkland",
    "joins": 1,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 1,
    "mtm": 0,
    "gold_plus": 0,
@@ -260,6 +260,26 @@
    "yesterday": 0,
    "annual": 0,
    "mtm": 1,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Daniel B.",
+   "club": "Hazel Dell",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Louis H.",
+   "club": "Kirkland",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 1,
+   "mtm": 0,
    "gold_plus": 0,
    "mtd": 1
   },
