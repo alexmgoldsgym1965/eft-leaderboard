@@ -1,5 +1,5 @@
 {
- "through": "2026-12-23",
+ "through": "2026-12-24",
  "month_start": "2026-12-01",
  "clubs": [
   {
@@ -9,28 +9,28 @@
   },
   {
    "club": "Woodinville",
-   "joins": 51,
-   "eft": 3192.02
+   "joins": 53,
+   "eft": 3322.02
   },
   {
    "club": "Hazel Dell",
-   "joins": 94,
-   "eft": 4375.0
+   "joins": 97,
+   "eft": 4495.0
   },
   {
    "club": "Camas",
-   "joins": 51,
-   "eft": 2800.0
+   "joins": 52,
+   "eft": 2840.0
   },
   {
    "club": "Vancouver Mall",
-   "joins": 24,
-   "eft": 557.5
+   "joins": 26,
+   "eft": 597.5
   },
   {
    "club": "Tigard",
-   "joins": 45,
-   "eft": 1090.0
+   "joins": 46,
+   "eft": 1110.0
   }
  ],
  "unknown": []
