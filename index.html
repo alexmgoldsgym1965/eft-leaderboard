@@ -346,7 +346,8 @@ function renderWaterline(joins, goals, ym, lastDay, monthEnd) {
   row("PNW Total", ORDER.map(c => c[0]), "pnw");
   tb.lastChild.cells[3].replaceChildren(); tb.lastChild.cells[4].textContent = "";
   const need = ORDER.reduce((a, [c]) => { const m = joins.filter(r => r.club === c && r.date.slice(0, 7) === ym && +r.date.slice(8, 10) <= lastDay).reduce((x, r) => x + (+r.joins), 0); return a + (pcmap[c] ? Math.max(0, pcmap[c] - m + 1) : 0); }, 0);
-  tb.lastChild.cells[3].textContent = need ? need + " to go (all clubs)" : "All clubs above";
+  const mon = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1)).toLocaleDateString("en-US", { month: "long", timeZone: "UTC" });
+  tb.lastChild.cells[3].textContent = !Object.keys(pcmap).length ? "Waiting on " + mon + " goals" : need ? need + " to go (all clubs)" : "All clubs above";
 }
 function mtdOf(d, p, key) { return p.mtd !== undefined ? p.mtd : (/-01$/.test(d.period_start || "") ? p[key] : ""); }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
