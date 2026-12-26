@@ -1,16 +1,16 @@
 {
- "through": "2026-12-24",
+ "through": "2026-12-25",
  "month_start": "2026-12-01",
  "clubs": [
   {
    "club": "Kirkland",
-   "joins": 51,
-   "eft": 3310.0
+   "joins": 52,
+   "eft": 3370.0
   },
   {
    "club": "Woodinville",
-   "joins": 53,
-   "eft": 3322.02
+   "joins": 54,
+   "eft": 3392.02
   },
   {
    "club": "Hazel Dell",

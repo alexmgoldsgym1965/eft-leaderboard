@@ -1,5 +1,5 @@
 {
- "through": "2026-12-24",
+ "through": "2026-12-25",
  "source": "ABC Income by Profit Center - Summary (MTD)",
  "groups": [
   [
@@ -49,7 +49,7 @@
     "1st Months Dues": 1450.0,
     "Last Months Dues": 0.0,
     "New PIF Memberships": 1190.0,
-    "Enrollment Fees": 735.13,
+    "Enrollment Fees": 736.13,
     "Enhancement Fee": 826.0,
     "Renewal PIF Memberships": 0,
     "Guest Fees": 1185.0,
@@ -75,10 +75,10 @@
   {
    "club": "Woodinville",
    "detail": {
-    "1st Months Dues": 1289.0,
+    "1st Months Dues": 1359.0,
     "Last Months Dues": 0.0,
     "New PIF Memberships": 1610.0,
-    "Enrollment Fees": 625.59,
+    "Enrollment Fees": 645.86,
     "Enhancement Fee": 590.0,
     "Renewal PIF Memberships": 0,
     "Guest Fees": 2405.0,
