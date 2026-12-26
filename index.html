@@ -64,6 +64,9 @@
   .starcols { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; align-items:start; }
   .starcols > div { min-width:0; }
   @media (max-width:760px) { .starcols { grid-template-columns:1fr; } }
+  .wlb { display:inline-block; min-width:74px; padding:3px 8px; border-radius:999px; font-size:12px; font-weight:700; }
+  .wlb.up { background:#1f9d55; color:#fff; }
+  .wlb.down { background:var(--red); color:#fff; }
   [hidden] { display:none !important; }
   .headr { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
   .pp { appearance:none; -webkit-appearance:none; background:#1c1c1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23F5C518'/%3E%3C/svg%3E") no-repeat right 9px center; color:#fff; border:1px solid #3a3a3f; border-radius:4px; font-family:inherit; font-size:12px; padding:5px 26px 5px 9px; cursor:pointer; }
@@ -75,7 +78,7 @@
 <body>
 <div class="head"><h1>Motivator EFT Leaderboard</h1><div class="headr"><select class="pp" id="pp" aria-label="Pay period" hidden></select><div class="thru" id="thru"></div></div></div>
 <div class="saved" id="saved" hidden></div>
-<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Gross</button><button class="tab" data-tab="eft">EFT</button><button class="tab" data-tab="stars">All Stars</button><button class="tab" data-tab="sessions">Sessions</button></div>
+<div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Gross</button><button class="tab" data-tab="eft">EFT</button><button class="tab" data-tab="stars">All Stars</button><button class="tab" data-tab="sessions">Sessions</button><button class="tab" data-tab="wl" id="wltab" hidden>Waterline</button></div>
 <div id="pane-joins"><div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div>
 <div class="starcols">
 <div>
@@ -93,10 +96,13 @@
 <h2 class="sec">Trainers</h2>
 <div class="wrap"><table id="sesstrainers"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">PT sessions serviced this pay period (1st-15th or 16th-end of month): completed sessions plus late cancels that were charged. Value is the session price. MTD is the total for the month so far.</div></div>
 <div id="pane-service" hidden><div class="wrap"><table id="service"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
+<div id="pane-wl" hidden><div class="wrap" style="max-width:860px"><table id="wl"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">Waterline = this month's joins vs. pending cancels for the month. A club is above water when joins are greater than pending cancels. Per day = joins still needed divided by days left in the month (saves also lower the number).</div></div>
 <div id="pane-eft" hidden><div class="wrap narrow"><table id="eft"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table><div class="note">New EFT from this month's joins. Vancouver Mall and Tigard are shown at their single biweekly dues amount, the way ABC tracks them. All other clubs are monthly dues. Totals add both together.</div></div></div>
 <script>
 const ORDER = [["Kirkland","North"],["Woodinville","North"],["Hazel Dell","South"],["Camas","South"],["Vancouver Mall","South"],["Tigard","South"]];
 const bust = "?v=" + Date.now();
+const WLKEY = "#wl-a47af902";
+if (location.hash === WLKEY) document.getElementById("wltab").hidden = false;
 const PERIOD = (new URLSearchParams(location.search).get("p") || "").replace(/[^0-9-]/g, "");
 const BASE = PERIOD ? "history/" + PERIOD + "/" : "";
 fetch("history/index.json" + bust).then(r => r.json()).then(list => {
@@ -124,8 +130,9 @@ function showTab(t) {
   document.getElementById("pane-stars").hidden = t !== "stars";
   document.getElementById("pane-sessions").hidden = t !== "sessions";
   document.getElementById("pane-eft").hidden = t !== "eft";
-  document.getElementById("thru").textContent = THRU[t];
-  history.replaceState(null, "", "#" + t);
+  document.getElementById("pane-wl").hidden = t !== "wl";
+  document.getElementById("thru").textContent = THRU[t === "wl" ? "joins" : t];
+  history.replaceState(null, "", document.getElementById("wltab").hidden ? "#" + t : WLKEY);
 }
 document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
 const ppThru = (iso) => { const y = +iso.slice(0, 4), m = +iso.slice(5, 7), d = +iso.slice(8, 10); const end = d > 15 ? new Date(Date.UTC(y, m, 0)).getUTCDate() : 15; const mon = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }); return "Pay period " + mon + " " + (d > 15 ? 16 : 1) + " - " + end + " \u00b7 through " + fmtDate(iso); };
@@ -312,6 +319,35 @@ Promise.all([fetch(BASE + "data.json" + bust).then(r => r.json()), fetch("goals.
   .then(([joins, goals]) => render(joins, goals))
   .catch(() => { document.getElementById("board").innerHTML = '<tbody><tr><td class="msg">Could not load the leaderboard.</td></tr></tbody>'; });
 
+function renderWaterline(joins, goals, ym, lastDay, monthEnd) {
+  const t = document.getElementById("wl"); t.replaceChildren();
+  const pcmap = {}; goals.filter(g => g.month === ym && g.pending_cancels !== undefined).forEach(g => pcmap[g.club] = +g.pending_cancels);
+  const left = monthEnd - lastDay;
+  const hr = t.appendChild(el("thead")).appendChild(el("tr"));
+  [["Club","club"],["MTD Joins","sep"],["Pending Cancels","sep"],["Above / Below",""],["Per Day Needed","sep"],["Last 7 Days",""]].forEach(([x, c]) => hr.appendChild(el("th", c, x)));
+  const tb = t.appendChild(el("tbody"));
+  const row = (name, clubs, kind) => {
+    const s = joins.filter(r => clubs.includes(r.club) && r.date.slice(0, 7) === ym && +r.date.slice(8, 10) <= lastDay);
+    const mtd = s.reduce((a, r) => a + (+r.joins), 0);
+    const l7 = s.filter(r => +r.date.slice(8, 10) > lastDay - 7).reduce((a, r) => a + (+r.joins), 0);
+    const pc = clubs.reduce((a, c) => a + (pcmap[c] || 0), 0);
+    const tr = tb.appendChild(el("tr", kind));
+    tr.appendChild(el("td", "club", name)); tr.appendChild(el("td", "mtd sep", mtd)); tr.appendChild(el("td", "sep", pc || ""));
+    const w = tr.appendChild(el("td")); const need = pc - mtd + 1;
+    if (pc) w.appendChild(el("span", "wlb " + (need <= 0 ? "up" : "down"), need <= 0 ? "+" + (mtd - pc) + " above" : need + " to go"));
+    tr.appendChild(el("td", "sep", pc && need > 0 ? (left > 0 ? (need / left).toFixed(1) : need) : ""));
+    tr.appendChild(el("td", "", l7));
+  };
+  ["North", "South"].forEach(region => {
+    const clubs = ORDER.filter(c => c[1] === region).map(c => c[0]);
+    const g = tb.appendChild(el("tr", "grp")); g.appendChild(el("td", "club", region)); g.appendChild(el("td")).colSpan = 5;
+    clubs.forEach(c => row(c, [c], ""));
+  });
+  row("PNW Total", ORDER.map(c => c[0]), "pnw");
+  tb.lastChild.cells[3].replaceChildren(); tb.lastChild.cells[4].textContent = "";
+  const need = ORDER.reduce((a, [c]) => { const m = joins.filter(r => r.club === c && r.date.slice(0, 7) === ym && +r.date.slice(8, 10) <= lastDay).reduce((x, r) => x + (+r.joins), 0); return a + (pcmap[c] ? Math.max(0, pcmap[c] - m + 1) : 0); }, 0);
+  tb.lastChild.cells[3].textContent = need ? need + " to go (all clubs)" : "All clubs above";
+}
 function mtdOf(d, p, key) { return p.mtd !== undefined ? p.mtd : (/-01$/.test(d.period_start || "") ? p[key] : ""); }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
@@ -327,6 +363,8 @@ function render(joins, goals) {
   const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   THRU.joins = "Through " + fmt.format(new Date(Date.UTC(y, m - 1, lastDay)));
   if (location.hash !== "#service" && location.hash !== "#stars" && location.hash !== "#sessions" && location.hash !== "#eft") document.getElementById("thru").textContent = THRU.joins;
+  renderWaterline(joins, goals, ym, lastDay, monthEnd);
+  if (location.hash === WLKEY) showTab("wl");
 
   const agg = (name, kind, clubs) => {
     const s = rows.filter(r => clubs.includes(r.club));
