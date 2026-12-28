@@ -1,5 +1,5 @@
 {
- "through": "2026-12-26",
+ "through": "2026-12-27",
  "period_start": "2026-12-16",
  "period_end": "2026-12-31",
  "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
@@ -16,7 +16,7 @@
   {
    "club": "Woodinville",
    "sessions": 51,
-   "yesterday": 3,
+   "yesterday": 0,
    "completed": 51,
    "late_cancel": 0,
    "value": 3925.0,
@@ -74,7 +74,7 @@
    "name": "Chloe M.",
    "club": "Woodinville",
    "sessions": 15,
-   "yesterday": 3,
+   "yesterday": 0,
    "completed": 15,
    "late_cancel": 0,
    "value": 1340.0,
