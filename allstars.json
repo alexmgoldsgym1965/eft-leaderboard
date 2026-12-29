@@ -1,23 +1,33 @@
 {
- "through": "2026-12-27",
+ "through": "2026-12-28",
  "period_start": "2026-12-16",
  "period_end": "2026-12-31",
  "people": [
   {
    "name": "Melissa F.",
    "club": "Woodinville",
-   "joins": 7,
+   "joins": 9,
    "yesterday": 2,
    "annual": 3,
-   "mtm": 4,
+   "mtm": 6,
    "gold_plus": 0,
-   "mtd": 18
+   "mtd": 20
+  },
+  {
+   "name": "Briannah M.",
+   "club": "Woodinville",
+   "joins": 7,
+   "yesterday": 5,
+   "annual": 5,
+   "mtm": 2,
+   "gold_plus": 0,
+   "mtd": 8
   },
   {
    "name": "Richard C.",
    "club": "Kirkland",
    "joins": 5,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 3,
    "mtm": 2,
    "gold_plus": 0,
@@ -27,7 +37,7 @@
    "name": "Tanner P.",
    "club": "Hazel Dell",
    "joins": 5,
-   "yesterday": 2,
+   "yesterday": 0,
    "annual": 3,
    "mtm": 1,
    "gold_plus": 1,
@@ -54,10 +64,20 @@
    "mtd": 10
   },
   {
+   "name": "Luke B.",
+   "club": "Tigard",
+   "joins": 4,
+   "yesterday": 1,
+   "annual": 1,
+   "mtm": 3,
+   "gold_plus": 0,
+   "mtd": 8
+  },
+  {
    "name": "Eliza C.",
    "club": "Tigard",
    "joins": 4,
-   "yesterday": 3,
+   "yesterday": 0,
    "annual": 4,
    "mtm": 0,
    "gold_plus": 0,
@@ -74,22 +94,22 @@
    "mtd": 9
   },
   {
-   "name": "Luke B.",
-   "club": "Tigard",
-   "joins": 3,
-   "yesterday": 0,
-   "annual": 1,
-   "mtm": 2,
-   "gold_plus": 0,
-   "mtd": 7
-  },
-  {
    "name": "Mera G.",
    "club": "Hazel Dell",
    "joins": 3,
    "yesterday": 0,
    "annual": 1,
    "mtm": 2,
+   "gold_plus": 0,
+   "mtd": 6
+  },
+  {
+   "name": "Shawna C.",
+   "club": "Vancouver Mall",
+   "joins": 3,
+   "yesterday": 1,
+   "annual": 2,
+   "mtm": 1,
    "gold_plus": 0,
    "mtd": 6
   },
@@ -107,7 +127,7 @@
    "name": "Will C.",
    "club": "Kirkland",
    "joins": 3,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 3,
    "mtm": 0,
    "gold_plus": 0,
@@ -124,6 +144,26 @@
    "mtd": 12
   },
   {
+   "name": "Cesar V.",
+   "club": "Hazel Dell",
+   "joins": 2,
+   "yesterday": 1,
+   "annual": 2,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 12
+  },
+  {
+   "name": "Sydney P.",
+   "club": "Camas",
+   "joins": 2,
+   "yesterday": 1,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 1,
+   "mtd": 6
+  },
+  {
    "name": "Mari J.",
    "club": "Camas",
    "joins": 2,
@@ -131,16 +171,6 @@
    "annual": 0,
    "mtm": 1,
    "gold_plus": 1,
-   "mtd": 5
-  },
-  {
-   "name": "Shawna C.",
-   "club": "Vancouver Mall",
-   "joins": 2,
-   "yesterday": 0,
-   "annual": 2,
-   "mtm": 0,
-   "gold_plus": 0,
    "mtd": 5
   },
   {
@@ -154,24 +184,14 @@
    "mtd": 4
   },
   {
-   "name": "Briannah M.",
+   "name": "Atreal L.",
    "club": "Woodinville",
    "joins": 2,
    "yesterday": 1,
    "annual": 1,
    "mtm": 1,
    "gold_plus": 0,
-   "mtd": 3
-  },
-  {
-   "name": "Cesar V.",
-   "club": "Hazel Dell",
-   "joins": 1,
-   "yesterday": 0,
-   "annual": 1,
-   "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 11
+   "mtd": 2
   },
   {
    "name": "Braeden S.",
@@ -184,14 +204,14 @@
    "mtd": 5
   },
   {
-   "name": "Sydney P.",
-   "club": "Camas",
+   "name": "Dylan S.",
+   "club": "Woodinville",
    "joins": 1,
-   "yesterday": 0,
+   "yesterday": 1,
    "annual": 0,
-   "mtm": 0,
-   "gold_plus": 1,
-   "mtd": 5
+   "mtm": 1,
+   "gold_plus": 0,
+   "mtd": 4
   },
   {
    "name": "Ethan H.",
@@ -237,7 +257,7 @@
    "name": "Tatum B.",
    "club": "Kirkland",
    "joins": 1,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 1,
    "mtm": 0,
    "gold_plus": 0,
@@ -264,16 +284,6 @@
    "mtd": 2
   },
   {
-   "name": "Atreal L.",
-   "club": "Woodinville",
-   "joins": 1,
-   "yesterday": 0,
-   "annual": 1,
-   "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 1
-  },
-  {
    "name": "Christeena B.",
    "club": "Kirkland",
    "joins": 1,
@@ -287,7 +297,7 @@
    "name": "Cillian T.",
    "club": "Hazel Dell",
    "joins": 1,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 0,
    "mtm": 1,
    "gold_plus": 0,
@@ -372,16 +382,6 @@
    "mtm": 0,
    "gold_plus": 0,
    "mtd": 5
-  },
-  {
-   "name": "Dylan S.",
-   "club": "Woodinville",
-   "joins": 0,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 3
   },
   {
    "name": "Gaby F.",
