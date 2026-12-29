@@ -35,6 +35,7 @@
   td.mtd { font-weight:800; font-size:17px; color:#000; }
   tr.pnw td.club, tr.pnw td.mtd { background:var(--ink); color:var(--gold); }
   td.zero { background:var(--red); color:#fff; font-weight:700; }
+  td.fire { background:#FFE94D; color:#000; font-weight:800; }
   td.dim { color:#b5b5b5; font-weight:500; }
   .sep { border-left:1px solid var(--line2); }
   thead th.sep { border-left:1px solid #2c2c30; }
@@ -400,7 +401,7 @@ function render(joins, goals) {
     tr.appendChild(el("td", "sep mt", pct(o.annPct)));
     tr.appendChild(el("td", "mt", pct(o.mtmPct)));
     tr.appendChild(el("td", "mt", pct(o.gpPct)));
-    days.forEach(d => { const v = o.days[d]; const first = d === days[0] ? "sep " : ""; tr.appendChild(v === null ? el("td", first.trim()) : el("td", first + (v === 0 && o.kind === "club" ? "zero" : ""), v)); });
+    days.forEach(d => { const v = o.days[d]; const first = d === days[0] ? "sep " : ""; tr.appendChild(v === null ? el("td", first.trim()) : el("td", first + (v === 0 && o.kind === "club" ? "zero" : v >= 10 && o.kind === "club" ? "fire" : ""), v >= 10 && o.kind === "club" ? "\u{1F525} " + v : v)); });
     tr.appendChild(el("td", "sep total", o.total));
   };
   ["North", "South"].forEach(region => {

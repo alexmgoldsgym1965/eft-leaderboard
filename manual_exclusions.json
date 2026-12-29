@@ -1,4 +1,13 @@
 {
  "note": "Joins Alex asked to remove after a 'Please check' question. Applied after counting.",
- "remove": []
+ "remove": [
+  {
+   "club": "Camas",
+   "date": "2026-12-24",
+   "sales": "-Internet Web Online Join",
+   "plan": "a. 1 Enroll No Dues Till Jan 12MO 40",
+   "count": 1,
+   "reason": "3 day cancel (Alex, 12/29)"
+  }
+ ]
 }
