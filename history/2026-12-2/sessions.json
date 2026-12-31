@@ -1,5 +1,5 @@
 {
- "through": "2026-12-29",
+ "through": "2026-12-30",
  "period_start": "2026-12-16",
  "period_end": "2026-12-31",
  "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
@@ -10,17 +10,17 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0,
+   "value": 0,
    "mtd": 0
   },
   {
    "club": "Woodinville",
-   "sessions": 61,
-   "yesterday": 3,
-   "completed": 61,
+   "sessions": 65,
+   "yesterday": 4,
+   "completed": 65,
    "late_cancel": 0,
-   "value": 4820.0,
-   "mtd": 149
+   "value": 5175.0,
+   "mtd": 153
   },
   {
    "club": "Hazel Dell",
@@ -28,17 +28,17 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0,
+   "value": 0,
    "mtd": 0
   },
   {
    "club": "Camas",
-   "sessions": 3,
+   "sessions": 6,
    "yesterday": 0,
-   "completed": 3,
+   "completed": 6,
    "late_cancel": 0,
-   "value": 235.0,
-   "mtd": 20
+   "value": 475.0,
+   "mtd": 23
   },
   {
    "club": "Vancouver Mall",
@@ -46,7 +46,7 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0,
+   "value": 0,
    "mtd": 0
   },
   {
@@ -55,7 +55,7 @@
    "yesterday": 0,
    "completed": 0,
    "late_cancel": 0,
-   "value": 0.0,
+   "value": 0,
    "mtd": 0
   }
  ],
@@ -73,22 +73,32 @@
   {
    "name": "Chloe M.",
    "club": "Woodinville",
-   "sessions": 18,
-   "yesterday": 1,
-   "completed": 18,
+   "sessions": 20,
+   "yesterday": 2,
+   "completed": 20,
    "late_cancel": 0,
-   "value": 1615.0,
-   "mtd": 45
+   "value": 1795.0,
+   "mtd": 47
   },
   {
    "name": "Alana M.",
    "club": "Woodinville",
-   "sessions": 11,
+   "sessions": 13,
    "yesterday": 2,
-   "completed": 11,
+   "completed": 13,
    "late_cancel": 0,
-   "value": 985.0,
-   "mtd": 32
+   "value": 1160.0,
+   "mtd": 34
+  },
+  {
+   "name": "Shelly V.",
+   "club": "Camas",
+   "sessions": 6,
+   "yesterday": 0,
+   "completed": 6,
+   "late_cancel": 0,
+   "value": 475.0,
+   "mtd": 23
   },
   {
    "name": "Lesley S.",
@@ -99,16 +109,6 @@
    "late_cancel": 0,
    "value": 385.0,
    "mtd": 5
-  },
-  {
-   "name": "Shelly V.",
-   "club": "Camas",
-   "sessions": 3,
-   "yesterday": 0,
-   "completed": 3,
-   "late_cancel": 0,
-   "value": 235.0,
-   "mtd": 20
   }
  ]
 }

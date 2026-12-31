@@ -1,17 +1,37 @@
 {
- "through": "2026-12-29",
+ "through": "2026-12-30",
  "period_start": "2026-12-16",
  "period_end": "2026-12-31",
  "people": [
   {
    "name": "Melissa F.",
    "club": "Woodinville",
-   "joins": 9,
-   "yesterday": 0,
-   "annual": 3,
+   "joins": 11,
+   "yesterday": 2,
+   "annual": 5,
    "mtm": 6,
    "gold_plus": 0,
-   "mtd": 20
+   "mtd": 22
+  },
+  {
+   "name": "Daphne B.",
+   "club": "Kirkland",
+   "joins": 8,
+   "yesterday": 2,
+   "annual": 3,
+   "mtm": 5,
+   "gold_plus": 0,
+   "mtd": 13
+  },
+  {
+   "name": "Bryson H.",
+   "club": "Woodinville",
+   "joins": 7,
+   "yesterday": 2,
+   "annual": 6,
+   "mtm": 1,
+   "gold_plus": 0,
+   "mtd": 12
   },
   {
    "name": "Briannah M.",
@@ -27,21 +47,11 @@
    "name": "Cesar V.",
    "club": "Hazel Dell",
    "joins": 6,
-   "yesterday": 4,
+   "yesterday": 0,
    "annual": 5,
    "mtm": 1,
    "gold_plus": 0,
    "mtd": 16
-  },
-  {
-   "name": "Daphne B.",
-   "club": "Kirkland",
-   "joins": 6,
-   "yesterday": 1,
-   "annual": 2,
-   "mtm": 4,
-   "gold_plus": 0,
-   "mtd": 11
   },
   {
    "name": "Richard C.",
@@ -64,14 +74,24 @@
    "mtd": 11
   },
   {
-   "name": "Bryson H.",
-   "club": "Woodinville",
+   "name": "Mari J.",
+   "club": "Camas",
    "joins": 5,
-   "yesterday": 0,
-   "annual": 4,
+   "yesterday": 2,
+   "annual": 2,
    "mtm": 1,
+   "gold_plus": 2,
+   "mtd": 8
+  },
+  {
+   "name": "Eliza C.",
+   "club": "Tigard",
+   "joins": 5,
+   "yesterday": 1,
+   "annual": 5,
+   "mtm": 0,
    "gold_plus": 0,
-   "mtd": 10
+   "mtd": 7
   },
   {
    "name": "Luke B.",
@@ -84,14 +104,24 @@
    "mtd": 8
   },
   {
-   "name": "Eliza C.",
-   "club": "Tigard",
+   "name": "Gaby F.",
+   "club": "Camas",
    "joins": 4,
-   "yesterday": 0,
-   "annual": 4,
+   "yesterday": 4,
+   "annual": 2,
+   "mtm": 2,
+   "gold_plus": 0,
+   "mtd": 7
+  },
+  {
+   "name": "Aurora R.",
+   "club": "Hazel Dell",
+   "joins": 3,
+   "yesterday": 1,
+   "annual": 3,
    "mtm": 0,
    "gold_plus": 0,
-   "mtd": 6
+   "mtd": 13
   },
   {
    "name": "Jayden K.",
@@ -102,16 +132,6 @@
    "mtm": 0,
    "gold_plus": 0,
    "mtd": 9
-  },
-  {
-   "name": "Mari J.",
-   "club": "Camas",
-   "joins": 3,
-   "yesterday": 1,
-   "annual": 1,
-   "mtm": 1,
-   "gold_plus": 1,
-   "mtd": 6
   },
   {
    "name": "Mera G.",
@@ -154,14 +174,14 @@
    "mtd": 6
   },
   {
-   "name": "Aurora R.",
-   "club": "Hazel Dell",
-   "joins": 2,
-   "yesterday": 0,
+   "name": "Riley C.",
+   "club": "Camas",
+   "joins": 3,
+   "yesterday": 1,
    "annual": 2,
-   "mtm": 0,
+   "mtm": 1,
    "gold_plus": 0,
-   "mtd": 12
+   "mtd": 5
   },
   {
    "name": "Sydney P.",
@@ -177,19 +197,9 @@
    "name": "Ethan H.",
    "club": "Kirkland",
    "joins": 2,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 1,
    "mtm": 1,
-   "gold_plus": 0,
-   "mtd": 4
-  },
-  {
-   "name": "Riley C.",
-   "club": "Camas",
-   "joins": 2,
-   "yesterday": 0,
-   "annual": 2,
-   "mtm": 0,
    "gold_plus": 0,
    "mtd": 4
   },
@@ -207,7 +217,7 @@
    "name": "Alex M.",
    "club": "Woodinville",
    "joins": 1,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 1,
    "mtm": 0,
    "gold_plus": 0,
@@ -277,7 +287,7 @@
    "name": "Elia K.",
    "club": "Vancouver Mall",
    "joins": 1,
-   "yesterday": 1,
+   "yesterday": 0,
    "annual": 1,
    "mtm": 0,
    "gold_plus": 0,
@@ -344,6 +354,16 @@
    "mtd": 1
   },
   {
+   "name": "Hunter S.",
+   "club": "Camas",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
    "name": "Louis H.",
    "club": "Kirkland",
    "joins": 1,
@@ -358,6 +378,16 @@
    "club": "Vancouver Mall",
    "joins": 1,
    "yesterday": 0,
+   "annual": 0,
+   "mtm": 1,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Raine S.",
+   "club": "Hazel Dell",
+   "joins": 1,
+   "yesterday": 1,
    "annual": 0,
    "mtm": 1,
    "gold_plus": 0,
@@ -392,16 +422,6 @@
    "mtm": 0,
    "gold_plus": 0,
    "mtd": 6
-  },
-  {
-   "name": "Gaby F.",
-   "club": "Camas",
-   "joins": 0,
-   "yesterday": 0,
-   "annual": 0,
-   "mtm": 0,
-   "gold_plus": 0,
-   "mtd": 3
   },
   {
    "name": "Miranda J.",
