@@ -46,5 +46,35 @@
   "net_goal": 20,
   "goal": 72,
   "gross_goal": 11850
+ },
+ {
+  "club": "Kirkland",
+  "month": "2027-01",
+  "pending_cancels": 59
+ },
+ {
+  "club": "Woodinville",
+  "month": "2027-01",
+  "pending_cancels": 54
+ },
+ {
+  "club": "Camas",
+  "month": "2027-01",
+  "pending_cancels": 51
+ },
+ {
+  "club": "Vancouver Mall",
+  "month": "2027-01",
+  "pending_cancels": 39
+ },
+ {
+  "club": "Hazel Dell",
+  "month": "2027-01",
+  "pending_cancels": 73
+ },
+ {
+  "club": "Tigard",
+  "month": "2027-01",
+  "pending_cancels": 47
  }
 ]
