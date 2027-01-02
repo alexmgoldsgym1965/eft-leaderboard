@@ -41,7 +41,8 @@
   thead th.sep { border-left:1px solid #2c2c30; }
   th.mt, td.mt { width:68px; min-width:68px; max-width:68px; box-sizing:border-box; padding-left:5px; padding-right:5px; }
   thead th.mt { white-space:pre-line; line-height:1.25; }
-  th.gl, td.gl { width:1%; padding-left:13px; padding-right:13px; }
+  th.gl, td.gl { width:1%; padding-left:7px; padding-right:7px; }
+  th.jw, td.jw { width:64px; min-width:64px; max-width:64px; box-sizing:border-box; padding-left:6px; padding-right:6px; }
   th.pm, td.pm { width:1%; padding-left:12px; padding-right:12px; }
   td.pm { color:#8a8a8f; }
   td.total { font-weight:700; }
@@ -384,6 +385,7 @@ function render(joins, goals, prior) {
   if (location.hash === WLKEY) showTab("wl");
 
   const hasPrior = prior.length > 0;
+  const cMon = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
   const pLast = hasPrior ? prior.map(r => r.date).sort().pop() : "";
   const pMon = hasPrior ? new Date(Date.UTC(+pLast.slice(0, 4), +pLast.slice(5, 7) - 1, 1)).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }) : "";
   const agg = (name, kind, clubs) => {
@@ -405,9 +407,9 @@ function render(joins, goals, prior) {
   const table = document.getElementById("board"); table.replaceChildren();
   const thead = table.appendChild(el("thead"));
   const sup = thead.appendChild(el("tr", "super"));
-  [["", 1, "club"], ...(hasPrior ? [[pMon, 1, "sep pm"]] : []), ["Joins", 1, "sep"], ["Goal", 2, "sep"], ["Membership Type", 3, "sep"], ["Daily Joins", days.length, "sep"], ["", 1, "sep"]].forEach(([t, n, c]) => { const th = sup.appendChild(el("th", c, t)); th.colSpan = n; });
+  [["", 1, "club"], ...(hasPrior ? [[pMon, 1, "sep pm jw"]] : []), [cMon, 1, "sep jw"], ["Goal", 2, "sep"], ["Membership Type", 3, "sep"], ["Daily Joins", days.length, "sep"], ["", 1, "sep"]].forEach(([t, n, c]) => { const th = sup.appendChild(el("th", c, t)); th.colSpan = n; });
   const hr = thead.appendChild(el("tr"));
-  [["Club","club"],...(hasPrior ? [["Total","sep pm"]] : []),["MTD Joins","sep"],["Goal","sep gl"],["% Goal","gl"],["Commit\n12MO %","sep mt"],["Flex\nMTM %","mt"],["Gold\nPlus %","mt"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
+  [["Club","club"],...(hasPrior ? [["Total","sep pm jw"]] : []),["MTD","sep jw"],["Goal","sep gl"],["% Goal","gl"],["Commit\n12MO %","sep mt"],["Flex\nMTM %","mt"],["Gold\nPlus %","mt"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
   days.forEach(d => { const th = hr.appendChild(el("th", d === days[0] ? "sep" : "")); th.appendChild(el("span", "dow", new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).slice(0, 2))); th.appendChild(document.createTextNode(d)); });
   hr.appendChild(el("th", "sep", "Total"));
   const tb = table.appendChild(el("tbody"));
@@ -415,8 +417,8 @@ function render(joins, goals, prior) {
   const addRow = (o) => {
     const tr = tb.appendChild(el("tr", o.kind === "total" ? "tot" : o.kind === "pnw" ? "pnw" : ""));
     tr.appendChild(el("td", "club", o.name));
-    if (hasPrior) tr.appendChild(el("td", "sep pm", o.pTot));
-    tr.appendChild(el("td", "mtd sep", o.mtd));
+    if (hasPrior) tr.appendChild(el("td", "sep pm jw", o.pTot));
+    tr.appendChild(el("td", "mtd sep jw", o.mtd));
     tr.appendChild(el("td", "sep gl", o.goal || ""));
     tr.appendChild(el("td", "gl", pct(o.goalPct)));
     tr.appendChild(el("td", "sep mt", pct(o.annPct)));
