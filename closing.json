@@ -1,0 +1,17 @@
+{
+ "through": "2027-01-01",
+ "source": "Sales Activity Report, Overall Close % month to date (closes / club traffic)",
+ "clubs": {
+  "Kirkland": 0,
+  "Woodinville": 33,
+  "Hazel Dell": 60,
+  "Camas": 0,
+  "Vancouver Mall": null,
+  "Tigard": 25
+ },
+ "totals": {
+  "North": 25,
+  "South": 36,
+  "PNW": 33
+ }
+}

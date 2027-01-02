@@ -343,8 +343,8 @@ const loadPrior = (joins) => {
     return fetch("history/" + e.id + "/data.json" + bust).then(r => r.json()).then(d => d.filter(r => r.date.slice(0, 7) === pym));
   }).catch(() => []);
 };
-Promise.all([fetch(BASE + "data.json" + bust).then(r => r.json()), fetch("goals.json" + bust).then(r => r.json()).catch(() => [])])
-  .then(([joins, goals]) => loadPrior(joins).then(prior => render(joins, goals, prior)))
+Promise.all([fetch(BASE + "data.json" + bust).then(r => r.json()), fetch("goals.json" + bust).then(r => r.json()).catch(() => []), fetch(BASE + "closing.json" + bust).then(r => r.json()).catch(() => null)])
+  .then(([joins, goals, closing]) => loadPrior(joins).then(prior => render(joins, goals, prior, closing)))
   .catch(() => { document.getElementById("board").innerHTML = '<tbody><tr><td class="msg">Could not load the leaderboard.</td></tr></tbody>'; });
 
 function renderWaterline(joins, goals, ym, lastDay, monthEnd) {
@@ -381,7 +381,8 @@ function renderWaterline(joins, goals, ym, lastDay, monthEnd) {
 function mtdOf(d, p, key) { return p.mtd !== undefined ? p.mtd : (/-01$/.test(d.period_start || "") ? p[key] : ""); }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
-function render(joins, goals, prior) {
+function render(joins, goals, prior, closing) {
+  const hasClose = !!(closing && closing.clubs);
   prior = prior || [];
   if (!joins.length) { document.getElementById("board").innerHTML = '<tbody><tr><td class="msg">No joins yet.</td></tr></tbody>'; return; }
   const last = joins.map(r => r.date).sort().pop();
@@ -420,9 +421,9 @@ function render(joins, goals, prior) {
   const table = document.getElementById("board"); table.replaceChildren();
   const thead = table.appendChild(el("thead"));
   const sup = thead.appendChild(el("tr", "super"));
-  [["", 1, "club"], ...(hasPrior ? [[pMon, 1, "sep pm jw"]] : []), [cMon, 1, "sep jw"], ["Goal", 2, "sep"], ["Membership Type", 3, "sep"], ["Daily Joins", days.length, "sep"], ["", 1, "sep"]].forEach(([t, n, c]) => { const th = sup.appendChild(el("th", c, t)); th.colSpan = n; });
+  [["", 1, "club"], ...(hasPrior ? [[pMon, 1, "sep pm jw"]] : []), [cMon, 1, "sep jw"], ["Goal", 2, "sep"], ...(hasClose ? [["Close", 1, "sep jw"]] : []), ["Membership Type", 3, "sep"], ["Daily Joins", days.length, "sep"], ["", 1, "sep"]].forEach(([t, n, c]) => { const th = sup.appendChild(el("th", c, t)); th.colSpan = n; });
   const hr = thead.appendChild(el("tr"));
-  [["Club","club"],...(hasPrior ? [["Total","sep pm jw"]] : []),["MTD","sep jw"],["Goal","sep gl"],["% Goal","gl"],["Commit\n12MO %","sep mt"],["Flex\nMTM %","mt"],["Gold\nPlus %","mt"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
+  [["Club","club"],...(hasPrior ? [["Total","sep pm jw"]] : []),["MTD","sep jw"],["Goal","sep gl"],["% Goal","gl"],...(hasClose ? [["MTD %","sep jw"]] : []),["Commit\n12MO %","sep mt"],["Flex\nMTM %","mt"],["Gold\nPlus %","mt"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
   days.forEach(d => { const th = hr.appendChild(el("th", d === days[0] ? "sep" : "")); th.appendChild(el("span", "dow", new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).slice(0, 2))); th.appendChild(document.createTextNode(d)); });
   hr.appendChild(el("th", "sep", "Total"));
   const tb = table.appendChild(el("tbody"));
@@ -434,6 +435,7 @@ function render(joins, goals, prior) {
     tr.appendChild(el("td", "mtd sep jw", o.mtd));
     tr.appendChild(el("td", "sep gl", o.goal || ""));
     tr.appendChild(el("td", "gl", pct(o.goalPct)));
+    if (hasClose) { const v = o.kind === "club" ? closing.clubs[o.name] : closing.totals && closing.totals[o.kind === "pnw" ? "PNW" : o.name.replace(" Totals", "")]; tr.appendChild(el("td", "sep jw", v === null || v === undefined ? "-" : v + "%")); }
     tr.appendChild(el("td", "sep mt", pct(o.annPct)));
     tr.appendChild(el("td", "mt", pct(o.mtmPct)));
     tr.appendChild(el("td", "mt", pct(o.gpPct)));
@@ -442,9 +444,9 @@ function render(joins, goals, prior) {
   };
   ["North", "South"].forEach(region => {
     const all = ORDER.filter(c => c[1] === region).map(c => c[0]), has = c => joins.some(r => r.club === c), clubs = liveClubs(all, has);
-    const g = tb.appendChild(el("tr", "grp")); g.appendChild(el("td", "club", region)); const rest = g.appendChild(el("td")); rest.colSpan = days.length + 7 + (hasPrior ? 1 : 0);
+    const g = tb.appendChild(el("tr", "grp")); g.appendChild(el("td", "club", region)); const rest = g.appendChild(el("td")); rest.colSpan = days.length + 7 + (hasPrior ? 1 : 0) + (hasClose ? 1 : 0);
     clubs.map(c => agg(c, "club", [c])).sort((a, b) => b.mtd - a.mtd || b.total - a.total).forEach(o => addRow(o));
-    soonRows(tb, all, has, days.length + 7 + (hasPrior ? 1 : 0));
+    soonRows(tb, all, has, days.length + 7 + (hasPrior ? 1 : 0) + (hasClose ? 1 : 0));
     addRow(agg(region + " Totals", "total", clubs));
   });
   addRow(agg("PNW Total", "pnw", ORDER.map(c => c[0])));
