@@ -39,8 +39,8 @@
   td.dim { color:#b5b5b5; font-weight:500; }
   .sep { border-left:1px solid var(--line2); }
   thead th.sep { border-left:1px solid #2c2c30; }
-  th.mt, td.mt { width:84px; min-width:84px; max-width:84px; box-sizing:border-box; }
-  thead th.mt { white-space:normal; line-height:1.25; }
+  th.mt, td.mt { width:68px; min-width:68px; max-width:68px; box-sizing:border-box; padding-left:5px; padding-right:5px; }
+  thead th.mt { white-space:pre-line; line-height:1.25; }
   th.gl, td.gl { width:1%; padding-left:13px; padding-right:13px; }
   th.pm, td.pm { width:1%; padding-left:12px; padding-right:12px; }
   td.pm { color:#8a8a8f; }
@@ -407,7 +407,7 @@ function render(joins, goals, prior) {
   const sup = thead.appendChild(el("tr", "super"));
   [["", 1, "club"], ...(hasPrior ? [[pMon, 1, "sep pm"]] : []), ["Joins", 1, "sep"], ["Goal", 2, "sep"], ["Membership Type", 3, "sep"], ["Daily Joins", days.length, "sep"], ["", 1, "sep"]].forEach(([t, n, c]) => { const th = sup.appendChild(el("th", c, t)); th.colSpan = n; });
   const hr = thead.appendChild(el("tr"));
-  [["Club","club"],...(hasPrior ? [["Total","sep pm"]] : []),["MTD Joins","sep"],["Goal","sep gl"],["% Goal","gl"],["Commit (12MO) %","sep mt"],["Flex (MTM) %","mt"],["Gold Plus %","mt"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
+  [["Club","club"],...(hasPrior ? [["Total","sep pm"]] : []),["MTD Joins","sep"],["Goal","sep gl"],["% Goal","gl"],["Commit\n12MO %","sep mt"],["Flex\nMTM %","mt"],["Gold\nPlus %","mt"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
   days.forEach(d => { const th = hr.appendChild(el("th", d === days[0] ? "sep" : "")); th.appendChild(el("span", "dow", new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).slice(0, 2))); th.appendChild(document.createTextNode(d)); });
   hr.appendChild(el("th", "sep", "Total"));
   const tb = table.appendChild(el("tbody"));
