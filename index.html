@@ -86,6 +86,7 @@
 <div class="saved" id="saved" hidden></div>
 <div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Gross</button><button class="tab" data-tab="eft">EFT</button><button class="tab" data-tab="stars">All Stars</button><button class="tab" data-tab="sessions">Sessions</button><button class="tab" data-tab="wl" id="wltab" hidden>Waterline</button></div>
 <div id="pane-joins"><div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div>
+<div class="note" id="goalnote"><b>Goal</b> = the month's pending cancels + the net growth goal, so hitting it covers every cancel and still grows the club. <b>% Goal</b> = MTD joins ÷ goal. <b>Close %</b> = closes ÷ club traffic (appointments that showed plus walk-ins), from the ClubOS Sales Activity Report. Web signups are not part of close %.</div>
 <div class="starcols">
 <div>
 <h2 class="sec">Motivator All Stars <span id="stars-day"></span></h2>
@@ -391,7 +392,9 @@ function render(joins, goals, prior, closing) {
   const ppS = lastDay > 15 ? 16 : 1, ppE = lastDay > 15 ? monthEnd : 15;
   const days = []; for (let d = ppS; d <= ppE; d++) days.push(d);
   const rows = joins.filter(r => r.date.slice(0, 7) === ym && +r.date.slice(8, 10) <= lastDay);
-  const gmap = {}; goals.filter(g => g.month === ym).forEach(g => gmap[g.club] = +g.goal);
+  const gmap = {}; goals.filter(g => g.month === ym && g.goal !== undefined).forEach(g => gmap[g.club] = +g.goal);
+  const gn = document.getElementById("goalnote");
+  if (gn && !Object.keys(gmap).length) { const mon = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-US", { month: "long", timeZone: "UTC" }); gn.appendChild(document.createTextNode(" " + mon + " goals aren't set yet" + (goals.some(g => g.month === ym && g.pending_cancels !== undefined) ? ": pending cancels are in, the net goal is still needed." : "."))); }
   const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   THRU.joins = "Through " + fmt.format(new Date(Date.UTC(y, m - 1, lastDay)));
   if (location.hash !== "#service" && location.hash !== "#stars" && location.hash !== "#sessions" && location.hash !== "#eft") document.getElementById("thru").textContent = THRU.joins;
