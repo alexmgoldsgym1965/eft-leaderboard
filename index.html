@@ -50,6 +50,8 @@
   td.total { font-weight:700; }
   .msg { padding:28px; color:var(--muted); }
   .note { color:var(--muted); font-size:11.5px; margin-top:10px; }
+  .boardnote { font-size:12px; line-height:1.5; max-width:900px; }
+  .boardnote b { color:var(--ink); }
   .closenote { display:flex; gap:16px; align-items:center; margin-top:14px; color:var(--muted); font-size:12px; line-height:1.5; max-width:900px; }
   .closenote img { width:300px; max-width:45%; height:auto; border:1px solid var(--line2); border-radius:4px; flex:none; }
   .closenote b { color:var(--ink); }
@@ -90,6 +92,7 @@
 <div class="saved" id="saved" hidden></div>
 <div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Gross</button><button class="tab" data-tab="eft">EFT</button><button class="tab" data-tab="stars">All Stars</button><button class="tab" data-tab="sessions">Sessions</button><button class="tab" data-tab="wl" id="wltab" hidden>Waterline</button></div>
 <div id="pane-joins"><div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div>
+<div class="note boardnote"><b>Prior Total</b> = each club's total joins for all of last month, to compare against this month's MTD. <b>Membership Type</b> = the share of this month's joins on each kind of plan: <b>Commit</b> = 12-month plans, <b>Flex</b> = month-to-month plans, <b>Gold Plus</b> = Gold Plus and Gold Flex plans.</div>
 <div class="closenote"><img src="img/close-example.png" alt="Example: Club Traffic 15 (0 appointments showed, 15 unscheduled visits), Overall Close % 33%"><div><b>How Close % works:</b> it only counts people who came into the club and signed the "I'm Interested" DGW, which enters them in ClubOS as a walk-in (an unscheduled visit) or an appointment that showed. Close % is how many of those visitors joined. In this example, 15 people came in and signed the DGW (0 appointments + 15 walk-ins) and 5 of them joined, so close % is 33%. If someone comes in and signs up right away without signing the "I'm Interested" DGW, that join does not count toward close %. Web signups (people who join online without visiting) count as leads converted, not closes, so they don't change close %.</div></div>
 <div class="starcols">
 <div>
