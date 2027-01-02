@@ -37,6 +37,8 @@
   td.zero { background:var(--red); color:#fff; font-weight:700; }
   td.fire { background:#FFE94D; color:#000; font-weight:800; }
   td.dim { color:#b5b5b5; font-weight:500; }
+  tr.soon td { color:#9a9aa0; font-weight:600; }
+  .soontag { font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#8a6d00; background:#fff3c4; padding:2px 6px; border-radius:3px; vertical-align:middle; }
   .sep { border-left:1px solid var(--line2); }
   thead th.sep { border-left:1px solid #2c2c30; }
   th.mt, td.mt { width:68px; min-width:68px; max-width:68px; box-sizing:border-box; padding-left:5px; padding-right:5px; }
@@ -103,8 +105,16 @@
 <div id="pane-wl" hidden><div class="wrap" style="max-width:860px"><table id="wl"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">Waterline = this month's joins vs. pending cancels for the month. A club is above water when joins are greater than pending cancels. Per day = joins still needed divided by days left in the month (saves also lower the number).</div></div>
 <div id="pane-eft" hidden><div class="wrap narrow"><table id="eft"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table><div class="note">New EFT from this month's joins, at the single biweekly dues amount (one draft), the way ABC tracks it, for every club. Older monthly plans are converted to biweekly (monthly x 12 / 26).</div></div></div>
 <script>
-const ORDER = [["Kirkland","North"],["Woodinville","North"],["Hazel Dell","South"],["Camas","South"],["Vancouver Mall","South"],["Tigard","South"]];
+const ORDER = [["Kirkland","North"],["Woodinville","North"],["Monroe","North"],["Hazel Dell","South"],["Camas","South"],["Vancouver Mall","South"],["Tigard","South"]];
 const bust = "?v=" + Date.now();
+// Clubs not open yet: listed in their region as "Opening soon" until their first numbers arrive.
+const PENDING = ["Monroe"];
+const liveClubs = (clubs, has) => clubs.filter(c => !PENDING.includes(c) || has(c));
+const soonRows = (tb, clubs, has, span) => clubs.filter(c => PENDING.includes(c) && !has(c)).forEach(c => {
+  const tr = tb.appendChild(el("tr", "soon"));
+  tr.appendChild(el("td", "club", c));
+  const td = tr.appendChild(el("td", "sep left")); td.colSpan = span; td.appendChild(el("span", "soontag", "Opening soon"));
+});
 const WLKEY = "#wl-a47af902";
 if (location.hash === WLKEY) document.getElementById("wltab").hidden = false;
 const PERIOD = (new URLSearchParams(location.search).get("p") || "").replace(/[^0-9-]/g, "");
@@ -168,9 +178,10 @@ function renderEft(d) {
     tr.appendChild(el("td", "", n ? money(e / n) : ""));
   };
   ["North", "South"].forEach(region => {
-    const clubs = ORDER.filter(c => c[1] === region).map(c => c[0]);
+    const all = ORDER.filter(c => c[1] === region).map(c => c[0]), has = c => !!byClub[c], clubs = liveClubs(all, has);
     const g = tb.appendChild(el("tr", "grp")); g.appendChild(el("td", "club", region)); const rest = g.appendChild(el("td")); rest.colSpan = 3;
     clubs.slice().sort((a, b) => sum([b], "eft") - sum([a], "eft")).forEach(c => addRow(c, "club", [c]));
+    soonRows(tb, all, has, 3);
     addRow(region + " Totals", "total", clubs);
   });
   addRow("PNW Total", "pnw", ORDER.map(c => c[0]));
@@ -197,9 +208,10 @@ function renderSessions(d) {
     tr.appendChild(el("td", "sep total" + dim(v), money(v)));
   };
   ["North", "South"].forEach(region => {
-    const clubs = ORDER.filter(c => c[1] === region).map(c => c[0]);
+    const all = ORDER.filter(c => c[1] === region).map(c => c[0]), has = c => !!byClub[c], clubs = liveClubs(all, has);
     const g = tb.appendChild(el("tr", "grp")); g.appendChild(el("td", "club", region)); const rest = g.appendChild(el("td")); rest.colSpan = 5;
     clubs.slice().sort((a, b) => sum([b], "sessions") - sum([a], "sessions")).forEach(c => addRow(c, "club", [c]));
+    soonRows(tb, all, has, 5);
     addRow(region + " Totals", "total", clubs);
   });
   addRow("PNW Total", "pnw", ORDER.map(c => c[0]));
@@ -355,9 +367,10 @@ function renderWaterline(joins, goals, ym, lastDay, monthEnd) {
     tr.appendChild(el("td", "", l7));
   };
   ["North", "South"].forEach(region => {
-    const clubs = ORDER.filter(c => c[1] === region).map(c => c[0]);
+    const all = ORDER.filter(c => c[1] === region).map(c => c[0]), has = c => joins.some(r => r.club === c), clubs = liveClubs(all, has);
     const g = tb.appendChild(el("tr", "grp")); g.appendChild(el("td", "club", region)); g.appendChild(el("td")).colSpan = 5;
     clubs.forEach(c => row(c, [c], ""));
+    soonRows(tb, all, has, 5);
   });
   row("PNW Total", ORDER.map(c => c[0]), "pnw");
   tb.lastChild.cells[3].replaceChildren(); tb.lastChild.cells[4].textContent = "";
@@ -428,9 +441,10 @@ function render(joins, goals, prior) {
     tr.appendChild(el("td", "sep total", o.total));
   };
   ["North", "South"].forEach(region => {
-    const clubs = ORDER.filter(c => c[1] === region).map(c => c[0]);
+    const all = ORDER.filter(c => c[1] === region).map(c => c[0]), has = c => joins.some(r => r.club === c), clubs = liveClubs(all, has);
     const g = tb.appendChild(el("tr", "grp")); g.appendChild(el("td", "club", region)); const rest = g.appendChild(el("td")); rest.colSpan = days.length + 7 + (hasPrior ? 1 : 0);
     clubs.map(c => agg(c, "club", [c])).sort((a, b) => b.mtd - a.mtd || b.total - a.total).forEach(o => addRow(o));
+    soonRows(tb, all, has, days.length + 7 + (hasPrior ? 1 : 0));
     addRow(agg(region + " Totals", "total", clubs));
   });
   addRow(agg("PNW Total", "pnw", ORDER.map(c => c[0])));
