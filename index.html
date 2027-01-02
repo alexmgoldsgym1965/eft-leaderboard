@@ -50,6 +50,10 @@
   td.total { font-weight:700; }
   .msg { padding:28px; color:var(--muted); }
   .note { color:var(--muted); font-size:11.5px; margin-top:10px; }
+  .closenote { display:flex; gap:16px; align-items:center; margin-top:14px; color:var(--muted); font-size:12px; line-height:1.5; max-width:900px; }
+  .closenote img { width:300px; max-width:45%; height:auto; border:1px solid var(--line2); border-radius:4px; flex:none; }
+  .closenote b { color:var(--ink); }
+  @media (max-width:640px) { .closenote { flex-direction:column; align-items:flex-start; } .closenote img { max-width:100%; } }
   .podium { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px; }
   .card { border:1px solid var(--line2); border-radius:6px; padding:16px 12px; text-align:center; background:#fff; }
   .card.c1 { background:var(--ink); border-color:var(--ink); color:#fff; border-bottom:3px solid var(--gold); }
@@ -86,7 +90,7 @@
 <div class="saved" id="saved" hidden></div>
 <div class="tabs"><button class="tab on" data-tab="joins">Joins</button><button class="tab" data-tab="service">Gross</button><button class="tab" data-tab="eft">EFT</button><button class="tab" data-tab="stars">All Stars</button><button class="tab" data-tab="sessions">Sessions</button><button class="tab" data-tab="wl" id="wltab" hidden>Waterline</button></div>
 <div id="pane-joins"><div class="wrap"><table id="board"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div>
-<div class="note" id="goalnote"><b>Goal</b> = the month's pending cancels + the net growth goal, so hitting it covers every cancel and still grows the club. <b>% Goal</b> = MTD joins ÷ goal. <b>Close %</b> = closes ÷ club traffic (appointments that showed plus walk-ins), from the ClubOS Sales Activity Report. Web signups are not part of close %.</div>
+<div class="closenote"><img src="img/close-example.png" alt="Example: Club Traffic 15 (0 appointments showed, 15 unscheduled visits), Overall Close % 33%"><div><b>How Close % works:</b> it only counts people who came into the club and were entered in ClubOS, either as an appointment that showed or as a walk-in (an unscheduled visit). Close % is how many of those visitors joined. In this example, 15 people came in (0 appointments + 15 walk-ins) and 5 of them joined, so close % is 33%. Online web signups never visit, so they are not part of close %.</div></div>
 <div class="starcols">
 <div>
 <h2 class="sec">Motivator All Stars <span id="stars-day"></span></h2>
@@ -393,8 +397,6 @@ function render(joins, goals, prior, closing) {
   const days = []; for (let d = ppS; d <= ppE; d++) days.push(d);
   const rows = joins.filter(r => r.date.slice(0, 7) === ym && +r.date.slice(8, 10) <= lastDay);
   const gmap = {}; goals.filter(g => g.month === ym && g.goal !== undefined).forEach(g => gmap[g.club] = +g.goal);
-  const gn = document.getElementById("goalnote");
-  if (gn && !Object.keys(gmap).length) { const mon = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-US", { month: "long", timeZone: "UTC" }); gn.appendChild(document.createTextNode(" " + mon + " goals aren't set yet" + (goals.some(g => g.month === ym && g.pending_cancels !== undefined) ? ": pending cancels are in, the net goal is still needed." : "."))); }
   const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   THRU.joins = "Through " + fmt.format(new Date(Date.UTC(y, m - 1, lastDay)));
   if (location.hash !== "#service" && location.hash !== "#stars" && location.hash !== "#sessions" && location.hash !== "#eft") document.getElementById("thru").textContent = THRU.joins;
