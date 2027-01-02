@@ -33,8 +33,8 @@
   "basic_annual": 5,
   "basic_mtm": 3,
   "gold_annual": 0,
-  "gold_mtm": 2,
-  "gold_plus": 0,
+  "gold_mtm": 0,
+  "gold_plus": 2,
   "other": 0,
   "online": 4
  },

@@ -92,7 +92,7 @@
 </div>
 </div>
 </div>
-<div id="pane-stars" hidden><div class="podium" id="podium"></div><div class="wrap"><table id="stars"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">Leaders are ranked by joins each team member personally sold this month so far (MTD), using the same rules as the Joins tab. Pay Period, 12mo, MTM and Gold Plus are for this pay period (1st-15th or 16th-end of month). Online web joins are not credited to anyone.</div></div>
+<div id="pane-stars" hidden><div class="podium" id="podium"></div><div class="wrap"><table id="stars"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">Leaders are ranked by joins each team member personally sold this month so far (MTD), using the same rules as the Joins tab. Pay Period, Commit (12MO), Flex (MTM) and Gold Plus are for this pay period (Gold Plus includes Gold Flex) (1st-15th or 16th-end of month). Online web joins are not credited to anyone.</div></div>
 <div id="pane-sessions" hidden><div class="wrap"><table id="sessclubs"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div>
 <h2 class="sec">Trainers</h2>
 <div class="wrap"><table id="sesstrainers"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">PT sessions serviced this pay period (1st-15th or 16th-end of month): completed sessions plus late cancels that were charged. Value is the session price. MTD is the total for the month so far.</div></div>
@@ -274,7 +274,7 @@ function renderStars(d) {
   });
   const table = document.getElementById("stars"); table.replaceChildren();
   const hr = table.appendChild(el("thead")).appendChild(el("tr"));
-  [["#"],["Team Member","club"],["Club"],["MTD","sep"],["Pay Period","sep"],["12mo"],["MTM"],["Gold Plus"]].forEach(([t, c]) => hr.appendChild(el("th", c || "", t)));
+  [["#"],["Team Member","club"],["Club"],["MTD","sep"],["Pay Period","sep"],["Commit (12MO)"],["Flex (MTM)"],["Gold Plus"]].forEach(([t, c]) => hr.appendChild(el("th", c || "", t)));
   const tb = table.appendChild(el("tbody"));
   people.forEach(p => {
     const tr = tb.appendChild(el("tr", p.m && p.rank <= 3 ? "top" : ""));
@@ -387,7 +387,7 @@ function render(joins, goals) {
   const sup = thead.appendChild(el("tr", "super"));
   [["", 1, "club"], ["Joins", 1, "sep"], ["Goal", 2, "sep"], ["Membership Type", 3, "sep"], ["Daily Joins", days.length, "sep"], ["", 1, "sep"]].forEach(([t, n, c]) => { const th = sup.appendChild(el("th", c, t)); th.colSpan = n; });
   const hr = thead.appendChild(el("tr"));
-  [["Club","club"],["MTD Joins","sep"],["Goal","sep gl"],["% Goal","gl"],["12mo %","sep mt"],["MTM %","mt"],["Gold Plus %","mt"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
+  [["Club","club"],["MTD Joins","sep"],["Goal","sep gl"],["% Goal","gl"],["Commit (12MO) %","sep mt"],["Flex (MTM) %","mt"],["Gold Plus %","mt"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
   days.forEach(d => { const th = hr.appendChild(el("th", d === days[0] ? "sep" : "")); th.appendChild(el("span", "dow", new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).slice(0, 2))); th.appendChild(document.createTextNode(d)); });
   hr.appendChild(el("th", "sep", "Total"));
   const tb = table.appendChild(el("tbody"));
