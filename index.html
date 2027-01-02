@@ -426,7 +426,7 @@ function render(joins, goals, prior, closing) {
   const table = document.getElementById("board"); table.replaceChildren();
   const thead = table.appendChild(el("thead"));
   const sup = thead.appendChild(el("tr", "super"));
-  [["", 1, "club"], ...(hasPrior ? [[pMon, 1, "sep pm jw"]] : []), [cMon, 1, "sep jw"], ["Goal", 2, "sep"], ...(hasClose ? [["Close", 1, "sep jw"]] : []), ["Membership Type", 3, "sep"], ["Daily Joins", days.length, "sep"], ["", 1, "sep"]].forEach(([t, n, c]) => { const th = sup.appendChild(el("th", c, t)); th.colSpan = n; });
+  [["", 1, "club"], ...(hasPrior ? [["Prior", 1, "sep pm jw"]] : []), [cMon, 1, "sep jw"], ["Goal", 2, "sep"], ...(hasClose ? [["Close", 1, "sep jw"]] : []), ["Membership Type", 3, "sep"], ["Daily Joins", days.length, "sep"], ["", 1, "sep"]].forEach(([t, n, c]) => { const th = sup.appendChild(el("th", c, t)); th.colSpan = n; });
   const hr = thead.appendChild(el("tr"));
   [["Club","club"],...(hasPrior ? [["Total","sep pm jw"]] : []),["MTD","sep jw"],["Goal","sep gl"],["% Goal","gl"],...(hasClose ? [["MTD %","sep jw"]] : []),["Commit\n12MO %","sep mt"],["Flex\nMTM %","mt"],["Gold\nPlus %","mt"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
   days.forEach(d => { const th = hr.appendChild(el("th", d === days[0] ? "sep" : "")); th.appendChild(el("span", "dow", new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).slice(0, 2))); th.appendChild(document.createTextNode(d)); });
