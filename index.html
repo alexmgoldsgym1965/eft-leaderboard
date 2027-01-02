@@ -98,7 +98,7 @@
 <div class="wrap"><table id="sesstrainers"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">PT sessions serviced this pay period (1st-15th or 16th-end of month): completed sessions plus late cancels that were charged. Value is the session price. MTD is the total for the month so far.</div></div>
 <div id="pane-service" hidden><div class="wrap"><table id="service"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div></div>
 <div id="pane-wl" hidden><div class="wrap" style="max-width:860px"><table id="wl"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table></div><div class="note">Waterline = this month's joins vs. pending cancels for the month. A club is above water when joins are greater than pending cancels. Per day = joins still needed divided by days left in the month (saves also lower the number).</div></div>
-<div id="pane-eft" hidden><div class="wrap narrow"><table id="eft"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table><div class="note">New EFT from this month's joins. Vancouver Mall and Tigard are shown at their single biweekly dues amount, the way ABC tracks them. All other clubs are monthly dues. Totals add both together.</div></div></div>
+<div id="pane-eft" hidden><div class="wrap narrow"><table id="eft"><tbody><tr><td class="msg">Loading…</td></tr></tbody></table><div class="note">New EFT from this month's joins, at the single biweekly dues amount (one draft), the way ABC tracks it, for every club. Older monthly plans are converted to biweekly (monthly x 12 / 26).</div></div></div>
 <script>
 const ORDER = [["Kirkland","North"],["Woodinville","North"],["Hazel Dell","South"],["Camas","South"],["Vancouver Mall","South"],["Tigard","South"]];
 const bust = "?v=" + Date.now();
@@ -154,7 +154,7 @@ function renderEft(d) {
   const sum = (clubs, k) => clubs.reduce((a, c) => a + (+((byClub[c] || {})[k]) || 0), 0);
   const t = document.getElementById("eft"); t.replaceChildren();
   const hr = t.appendChild(el("thead")).appendChild(el("tr"));
-  [["Club","club"],["New EFT","sep"],["Joins with Dues","sep"],["Avg per Join"]].forEach(([x, c]) => hr.appendChild(el("th", c, x)));
+  [["Club","club"],["New EFT (Biweekly)","sep"],["Joins with Dues","sep"],["Avg per Join"]].forEach(([x, c]) => hr.appendChild(el("th", c, x)));
   const tb = t.appendChild(el("tbody"));
   const addRow = (name, kind, clubs) => {
     const tr = tb.appendChild(el("tr", kind === "total" ? "tot" : kind === "pnw" ? "pnw" : ""));

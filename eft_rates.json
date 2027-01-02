@@ -1,7 +1,7 @@
 {
- "note": "Monthly EFT rates Alex has confirmed for payment plans whose name does not end in a dollar amount. Key = exact Agreement Payment Plan name as printed in the ABC joins report (lines joined with a single space). Value = monthly dues in dollars. These take priority over the rate read from the plan name.",
+ "note": "Biweekly EFT rates (single biweekly draft, all clubs) Alex has confirmed for payment plans whose name does not end in a dollar amount. Key = exact Agreement Payment Plan name as printed in the ABC joins report (lines joined with a single space). Value = biweekly dues in dollars. These take priority over the rate read from the plan name.",
  "plans": {
-  "Corporate MTM PPG aerospace": 32.02,
-  "Corporate MTM Swim Parent": 70
+  "Corporate MTM PPG aerospace": 14.78,
+  "Corporate MTM Swim Parent": 32.31
  }
 }
