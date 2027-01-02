@@ -42,6 +42,8 @@
   th.mt, td.mt { width:84px; min-width:84px; max-width:84px; box-sizing:border-box; }
   thead th.mt { white-space:normal; line-height:1.25; }
   th.gl, td.gl { width:1%; padding-left:13px; padding-right:13px; }
+  th.pm, td.pm { width:1%; padding-left:12px; padding-right:12px; }
+  td.pm { color:#8a8a8f; }
   td.total { font-weight:700; }
   .msg { padding:28px; color:var(--muted); }
   .note { color:var(--muted); font-size:11.5px; margin-top:10px; }
@@ -403,9 +405,9 @@ function render(joins, goals, prior) {
   const table = document.getElementById("board"); table.replaceChildren();
   const thead = table.appendChild(el("thead"));
   const sup = thead.appendChild(el("tr", "super"));
-  [["", 1, "club"], ...(hasPrior ? [["Last Month", 1, "sep"]] : []), ["Joins", 1, "sep"], ["Goal", 2, "sep"], ["Membership Type", 3, "sep"], ["Daily Joins", days.length, "sep"], ["", 1, "sep"]].forEach(([t, n, c]) => { const th = sup.appendChild(el("th", c, t)); th.colSpan = n; });
+  [["", 1, "club"], ...(hasPrior ? [[pMon, 1, "sep pm"]] : []), ["Joins", 1, "sep"], ["Goal", 2, "sep"], ["Membership Type", 3, "sep"], ["Daily Joins", days.length, "sep"], ["", 1, "sep"]].forEach(([t, n, c]) => { const th = sup.appendChild(el("th", c, t)); th.colSpan = n; });
   const hr = thead.appendChild(el("tr"));
-  [["Club","club"],...(hasPrior ? [[pMon + " Total","sep"]] : []),["MTD Joins","sep"],["Goal","sep gl"],["% Goal","gl"],["Commit (12MO) %","sep mt"],["Flex (MTM) %","mt"],["Gold Plus %","mt"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
+  [["Club","club"],...(hasPrior ? [["Total","sep pm"]] : []),["MTD Joins","sep"],["Goal","sep gl"],["% Goal","gl"],["Commit (12MO) %","sep mt"],["Flex (MTM) %","mt"],["Gold Plus %","mt"]].forEach(([t, c]) => hr.appendChild(el("th", c, t)));
   days.forEach(d => { const th = hr.appendChild(el("th", d === days[0] ? "sep" : "")); th.appendChild(el("span", "dow", new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).slice(0, 2))); th.appendChild(document.createTextNode(d)); });
   hr.appendChild(el("th", "sep", "Total"));
   const tb = table.appendChild(el("tbody"));
@@ -413,7 +415,7 @@ function render(joins, goals, prior) {
   const addRow = (o) => {
     const tr = tb.appendChild(el("tr", o.kind === "total" ? "tot" : o.kind === "pnw" ? "pnw" : ""));
     tr.appendChild(el("td", "club", o.name));
-    if (hasPrior) tr.appendChild(el("td", "sep", o.pTot));
+    if (hasPrior) tr.appendChild(el("td", "sep pm", o.pTot));
     tr.appendChild(el("td", "mtd sep", o.mtd));
     tr.appendChild(el("td", "sep gl", o.goal || ""));
     tr.appendChild(el("td", "gl", pct(o.goalPct)));
