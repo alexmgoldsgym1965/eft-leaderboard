@@ -1,0 +1,77 @@
+{
+ "through": "2027-01-01",
+ "period_start": "2027-01-01",
+ "period_end": "2027-01-15",
+ "people": [
+  {
+   "name": "Aurora R.",
+   "club": "Hazel Dell",
+   "joins": 4,
+   "yesterday": 4,
+   "annual": 2,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 4
+  },
+  {
+   "name": "Bryson H.",
+   "club": "Woodinville",
+   "joins": 2,
+   "yesterday": 2,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 2
+  },
+  {
+   "name": "Cesar V.",
+   "club": "Hazel Dell",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Gustavo L.",
+   "club": "Vancouver Mall",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Luke B.",
+   "club": "Tigard",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  },
+  {
+   "name": "Mari J.",
+   "club": "Camas",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 0,
+   "mtm": 0,
+   "gold_plus": 1,
+   "mtd": 1
+  },
+  {
+   "name": "Tiarra M.",
+   "club": "Vancouver Mall",
+   "joins": 1,
+   "yesterday": 1,
+   "annual": 1,
+   "mtm": 0,
+   "gold_plus": 0,
+   "mtd": 1
+  }
+ ]
+}

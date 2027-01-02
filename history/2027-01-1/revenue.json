@@ -1,0 +1,221 @@
+{
+ "through": "2027-01-01",
+ "source": "ABC Income by Profit Center - Summary (MTD)",
+ "groups": [
+  [
+   "NMS",
+   [
+    "1st Months Dues",
+    "Last Months Dues",
+    "New PIF Memberships",
+    "Enrollment Fees",
+    "Enhancement Fee",
+    "Renewal PIF Memberships",
+    "Guest Fees",
+    "Club Fees"
+   ]
+  ],
+  [
+   "Retail",
+   [
+    "Food and Bars",
+    "Beverages",
+    "Pro Shop Clothing",
+    "Pro Shop Accessories",
+    "Tanning Accessories",
+    "Fuel Bar",
+    "Supplements"
+   ]
+  ],
+  [
+   "Service",
+   [
+    "1st Months Kids Club",
+    "Kids Club",
+    "Personal Training",
+    "Pilates",
+    "Rental Income",
+    "Hydro-Massage",
+    "Tanning",
+    "Locker Rental",
+    "Towel Rental"
+   ]
+  ]
+ ],
+ "clubs": [
+  {
+   "club": "Kirkland",
+   "detail": {
+    "1st Months Dues": 0,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 0,
+    "Enrollment Fees": 0,
+    "Enhancement Fee": 0,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 120.0,
+    "Club Fees": 0,
+    "Food and Bars": 1.8,
+    "Beverages": 61.97,
+    "Pro Shop Clothing": 0,
+    "Pro Shop Accessories": 0,
+    "Tanning Accessories": 0,
+    "Fuel Bar": 0,
+    "Supplements": 0,
+    "1st Months Kids Club": 0,
+    "Kids Club": 0,
+    "Personal Training": 0,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0
+   }
+  },
+  {
+   "club": "Woodinville",
+   "detail": {
+    "1st Months Dues": 0,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 0,
+    "Enrollment Fees": 78.99,
+    "Enhancement Fee": 0,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 180.0,
+    "Club Fees": 0,
+    "Food and Bars": 3.6,
+    "Beverages": 58.34,
+    "Pro Shop Clothing": 0,
+    "Pro Shop Accessories": 0,
+    "Tanning Accessories": 0,
+    "Fuel Bar": 0,
+    "Supplements": 0,
+    "1st Months Kids Club": 0,
+    "Kids Club": 0,
+    "Personal Training": 0,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0
+   }
+  },
+  {
+   "club": "Hazel Dell",
+   "detail": {
+    "1st Months Dues": 0,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 0,
+    "Enrollment Fees": 85.96,
+    "Enhancement Fee": 0,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 80.0,
+    "Club Fees": 0,
+    "Food and Bars": 4.0,
+    "Beverages": 133.85,
+    "Pro Shop Clothing": 0,
+    "Pro Shop Accessories": 0,
+    "Tanning Accessories": 4.99,
+    "Fuel Bar": 0,
+    "Supplements": 0,
+    "1st Months Kids Club": 25.0,
+    "Kids Club": 0,
+    "Personal Training": 0,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0
+   }
+  },
+  {
+   "club": "Camas",
+   "detail": {
+    "1st Months Dues": 49.99,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 0,
+    "Enrollment Fees": 49.0,
+    "Enhancement Fee": 0,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 80.0,
+    "Club Fees": 125.0,
+    "Food and Bars": 0,
+    "Beverages": 25.25,
+    "Pro Shop Clothing": 0,
+    "Pro Shop Accessories": 0,
+    "Tanning Accessories": 0,
+    "Fuel Bar": 0,
+    "Supplements": 0,
+    "1st Months Kids Club": 12.5,
+    "Kids Club": 0,
+    "Personal Training": 0,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0
+   }
+  },
+  {
+   "club": "Vancouver Mall",
+   "detail": {
+    "1st Months Dues": 0,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 0,
+    "Enrollment Fees": 21.99,
+    "Enhancement Fee": 0,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 0,
+    "Club Fees": 0,
+    "Food and Bars": 0,
+    "Beverages": 50.06,
+    "Pro Shop Clothing": 0,
+    "Pro Shop Accessories": 0,
+    "Tanning Accessories": 4.99,
+    "Fuel Bar": 0,
+    "Supplements": 0,
+    "1st Months Kids Club": 0,
+    "Kids Club": 0,
+    "Personal Training": 0,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0
+   }
+  },
+  {
+   "club": "Tigard",
+   "detail": {
+    "1st Months Dues": 0,
+    "Last Months Dues": 0,
+    "New PIF Memberships": 0,
+    "Enrollment Fees": 2.0,
+    "Enhancement Fee": 0,
+    "Renewal PIF Memberships": 0,
+    "Guest Fees": 160.0,
+    "Club Fees": 0,
+    "Food and Bars": 0,
+    "Beverages": 42.75,
+    "Pro Shop Clothing": 0,
+    "Pro Shop Accessories": 0,
+    "Tanning Accessories": 0,
+    "Fuel Bar": 0,
+    "Supplements": 0,
+    "1st Months Kids Club": 0,
+    "Kids Club": 0,
+    "Personal Training": 0,
+    "Pilates": 0,
+    "Rental Income": 0,
+    "Hydro-Massage": 0,
+    "Tanning": 0,
+    "Locker Rental": 0,
+    "Towel Rental": 0
+   }
+  }
+ ]
+}

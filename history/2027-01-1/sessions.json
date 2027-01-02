@@ -1,0 +1,74 @@
+{
+ "through": "2027-01-01",
+ "period_start": "2027-01-01",
+ "period_end": "2027-01-15",
+ "source": "ABC Motivator PPR - Sessions Serviced (MTD)",
+ "clubs": [
+  {
+   "club": "Kirkland",
+   "sessions": 0,
+   "yesterday": 0,
+   "completed": 0,
+   "late_cancel": 0,
+   "value": 0,
+   "mtd": 0
+  },
+  {
+   "club": "Woodinville",
+   "sessions": 1,
+   "yesterday": 1,
+   "completed": 1,
+   "late_cancel": 0,
+   "value": 75.0,
+   "mtd": 1
+  },
+  {
+   "club": "Hazel Dell",
+   "sessions": 0,
+   "yesterday": 0,
+   "completed": 0,
+   "late_cancel": 0,
+   "value": 0,
+   "mtd": 0
+  },
+  {
+   "club": "Camas",
+   "sessions": 0,
+   "yesterday": 0,
+   "completed": 0,
+   "late_cancel": 0,
+   "value": 0,
+   "mtd": 0
+  },
+  {
+   "club": "Vancouver Mall",
+   "sessions": 0,
+   "yesterday": 0,
+   "completed": 0,
+   "late_cancel": 0,
+   "value": 0,
+   "mtd": 0
+  },
+  {
+   "club": "Tigard",
+   "sessions": 0,
+   "yesterday": 0,
+   "completed": 0,
+   "late_cancel": 0,
+   "value": 0,
+   "mtd": 0
+  }
+ ],
+ "trainers": [
+  {
+   "name": "Lesley S.",
+   "club": "Woodinville",
+   "sessions": 1,
+   "yesterday": 1,
+   "completed": 1,
+   "late_cancel": 0,
+   "value": 75.0,
+   "mtd": 1
+  }
+ ]
+}

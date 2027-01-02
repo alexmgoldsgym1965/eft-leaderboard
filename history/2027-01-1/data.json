@@ -1,0 +1,80 @@
+[
+ {
+  "club": "Kirkland",
+  "region": "North",
+  "date": "2027-01-01",
+  "joins": 0,
+  "basic_annual": 0,
+  "basic_mtm": 0,
+  "gold_annual": 0,
+  "gold_mtm": 0,
+  "gold_plus": 0,
+  "other": 0,
+  "online": 0
+ },
+ {
+  "club": "Woodinville",
+  "region": "North",
+  "date": "2027-01-01",
+  "joins": 2,
+  "basic_annual": 1,
+  "basic_mtm": 0,
+  "gold_annual": 0,
+  "gold_mtm": 0,
+  "gold_plus": 0,
+  "other": 1,
+  "online": 0
+ },
+ {
+  "club": "Hazel Dell",
+  "region": "South",
+  "date": "2027-01-01",
+  "joins": 10,
+  "basic_annual": 5,
+  "basic_mtm": 0,
+  "gold_annual": 0,
+  "gold_mtm": 0,
+  "gold_plus": 0,
+  "other": 5,
+  "online": 4
+ },
+ {
+  "club": "Camas",
+  "region": "South",
+  "date": "2027-01-01",
+  "joins": 1,
+  "basic_annual": 0,
+  "basic_mtm": 0,
+  "gold_annual": 0,
+  "gold_mtm": 0,
+  "gold_plus": 1,
+  "other": 0,
+  "online": 0
+ },
+ {
+  "club": "Vancouver Mall",
+  "region": "South",
+  "date": "2027-01-01",
+  "joins": 3,
+  "basic_annual": 3,
+  "basic_mtm": 0,
+  "gold_annual": 0,
+  "gold_mtm": 0,
+  "gold_plus": 0,
+  "other": 0,
+  "online": 1
+ },
+ {
+  "club": "Tigard",
+  "region": "South",
+  "date": "2027-01-01",
+  "joins": 2,
+  "basic_annual": 1,
+  "basic_mtm": 0,
+  "gold_annual": 0,
+  "gold_mtm": 0,
+  "gold_plus": 0,
+  "other": 1,
+  "online": 1
+ }
+]
