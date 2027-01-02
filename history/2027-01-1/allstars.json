@@ -9,7 +9,7 @@
    "joins": 4,
    "yesterday": 4,
    "annual": 2,
-   "mtm": 0,
+   "mtm": 2,
    "gold_plus": 0,
    "mtd": 4
   },
@@ -19,7 +19,7 @@
    "joins": 2,
    "yesterday": 2,
    "annual": 1,
-   "mtm": 0,
+   "mtm": 1,
    "gold_plus": 0,
    "mtd": 2
   },

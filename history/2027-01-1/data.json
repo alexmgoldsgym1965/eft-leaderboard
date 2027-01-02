@@ -18,11 +18,11 @@
   "date": "2027-01-01",
   "joins": 2,
   "basic_annual": 1,
-  "basic_mtm": 0,
+  "basic_mtm": 1,
   "gold_annual": 0,
   "gold_mtm": 0,
   "gold_plus": 0,
-  "other": 1,
+  "other": 0,
   "online": 0
  },
  {
@@ -31,11 +31,11 @@
   "date": "2027-01-01",
   "joins": 10,
   "basic_annual": 5,
-  "basic_mtm": 0,
+  "basic_mtm": 3,
   "gold_annual": 0,
-  "gold_mtm": 0,
+  "gold_mtm": 2,
   "gold_plus": 0,
-  "other": 5,
+  "other": 0,
   "online": 4
  },
  {
@@ -70,11 +70,11 @@
   "date": "2027-01-01",
   "joins": 2,
   "basic_annual": 1,
-  "basic_mtm": 0,
+  "basic_mtm": 1,
   "gold_annual": 0,
   "gold_mtm": 0,
   "gold_plus": 0,
-  "other": 1,
+  "other": 0,
   "online": 1
  }
 ]
